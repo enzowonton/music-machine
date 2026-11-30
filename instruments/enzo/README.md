@@ -1,3 +1,33 @@
+# Enzo: Fast riff
+
+From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
+
+## When you play
+
+| Bars | Part | Sound | Fade |
+|---|---|---|---|
+| 17–32 | Fast riff | harpsichord |  |
+| 36–67 | Fast riff | square pluck |  |
+
+## Your controls
+
+- **1** (`btn1` or `touch1`): C, loops while you hold it
+- **2** (`btn2` or `touch2`): D, loops while you hold it
+- **3** (`btn3` or `touch3`): Eb, loops while you hold it
+
+Hold key 1, 2, 3, 2 for one bar each. Key 4 flips analog/digital. Slider = volume. The older sketch with the piano drawing is still in `synth_piano`.
+
+## Your files
+
+- **enzo_sketch**: open `enzo_sketch.pde` in Processing, hit Run. Keep all 4 tabs together in the folder.
+- **enzo_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different from GitHub, keep yours and send it to Enzo.
+
+The sounds are stand-ins until we get Sandi's files. How to swap them is at the top of `sound.pde`.
+
+---
+
+<details><summary>Old README (before 11/30, don't use)</summary>
+
 # Enzo's instrument
 
 **Part:** Pluck arp
@@ -36,3 +66,5 @@ Small changes are fine. Change a setting, hit Run, listen.
 - **enzo_board/enzo_board.ino** – open in Arduino IDE, upload to your board
 - **enzo_sketch/enzo_sketch.pde** – open in Processing, hit Run
 - **enzo_sketch/data/** – sound files go here
+
+</details>

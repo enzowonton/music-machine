@@ -1,3 +1,37 @@
+# Therese: Pad chords
+
+From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
+
+## When you play
+
+| Bars | Part | Sound | Fade |
+|---|---|---|---|
+| 17–32 | Pad chords | strings |  |
+| 36–71 | Pad chords | synth pad |  |
+
+## Your controls
+
+- **1** (`btn1` or `touch1`): G C, loops while you hold it
+- **2** (`btn2` or `touch2`): G D, loops while you hold it
+- **3** (`btn3` or `touch3`): G C Eb, loops while you hold it
+- **4** (`btn4` or `touch4`): G Bb D, loops while you hold it
+- **5** (`btn5` or `touch5`): End: G B D, loops while you hold it
+- **6** (`btn6` or `touch6`): End: F A C, loops while you hold it
+- **7** (`btn7` or `touch7`): End: G B D F, loops while you hold it
+
+One chord per potato, hold each for one bar: 1 2 3 4, around and around. Ending (bars 68-71): 5 6 5 7, getting quieter.
+
+## Your files
+
+- **therese_sketch**: open `therese_sketch.pde` in Processing, hit Run. Keep all 4 tabs together in the folder.
+- **therese_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different from GitHub, keep yours and send it to Enzo.
+
+The sounds are stand-ins until we get Sandi's files. How to swap them is at the top of `sound.pde`.
+
+---
+
+<details><summary>Old README (before 11/30, don't use)</summary>
+
 # Therese's instrument
 
 **Part:** Pad chords (held)
@@ -28,3 +62,5 @@ note("<[g3,c4] [g3,d4] [g3,c4,d#4] [g3,a#3,d4]>").s("triangle").gain(0.5)
 These start as copies of the starter code. Change whatever you want, it's yours. Want touch keys or an LED instead? Copy the code from `board/touch_board` or `board/led_starter` into your board file.
 
 See `instruments/enzo` for an example.
+
+</details>

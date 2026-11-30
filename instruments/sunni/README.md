@@ -1,3 +1,42 @@
+# Sunni: Chase riff: the call
+
+From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
+
+## When you play
+
+| Bars | Part | Sound | Fade |
+|---|---|---|---|
+| 17–18 | Chase riff: call | folk harp |  |
+| 21–22 | Chase riff: call | folk harp |  |
+| 25–26 | Chase riff: call | folk harp |  |
+| 29–30 | Chase riff: call | folk harp |  |
+| 36–37 | Chase riff: call | folk harp |  |
+| 40–41 | Chase riff: call | folk harp |  |
+| 44–45 | Chase riff: call | folk harp |  |
+| 48–49 | Chase riff: call | folk harp |  |
+| 52–53 | Chase riff: call | folk harp |  |
+| 56–57 | Chase riff: call | folk harp |  |
+| 60–61 | Chase riff: call | folk harp |  |
+| 64–65 | Chase riff: call | folk harp |  |
+
+## Your controls
+
+- **1** (`btn1` or `touch1`): Call, bar 1, plays once
+- **2** (`btn2` or `touch2`): Call, bar 2, plays once
+
+Two one-bar phrases: control 1 on the first bar, control 2 on the second. You are folk harp in both halves. Your sliders need to send `btn1` / `btn2` when pushed.
+
+## Your files
+
+- **sunni_sketch**: open `sunni_sketch.pde` in Processing, hit Run. Keep all 4 tabs together in the folder.
+- **sunni_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different from GitHub, keep yours and send it to Enzo.
+
+The sounds are stand-ins until we get Sandi's files. How to swap them is at the top of `sound.pde`.
+
+---
+
+<details><summary>Old README (before 11/30, don't use)</summary>
+
 # Sunni's instrument
 
 **Part:** Lead melody, bars 1–2 (call + first answer)
@@ -28,3 +67,5 @@ note("<[d#5 ~ c5 ~ d5 ~ a#4 c5@3 d5@2 d#5 ~ f5 ~] [g5 ~ d6@3 ~ a#5@7 ~ ~ ~]>").s
 These start as copies of the starter code. Change whatever you want, it's yours. Want touch keys or an LED instead? Copy the code from `board/touch_board` or `board/led_starter` into your board file.
 
 See `instruments/enzo` for an example.
+
+</details>

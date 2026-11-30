@@ -1,3 +1,50 @@
+# Zitlali: Chase riff: the answer
+
+From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
+
+## When you play
+
+| Bars | Part | Sound | Fade |
+|---|---|---|---|
+| 19–20 | Chase riff: answer | concert harp |  |
+| 22 | Pickup into the answer | concert harp |  |
+| 23–24 | Chase riff: answer | concert harp |  |
+| 27–28 | Chase riff: answer | concert harp |  |
+| 30 | Pickup into the answer | concert harp |  |
+| 31–32 | Chase riff: answer | concert harp |  |
+| 38–39 | Chase riff: answer | 8-bit harp |  |
+| 41 | Pickup into the answer | 8-bit harp |  |
+| 42–43 | Chase riff: answer | 8-bit harp |  |
+| 46–47 | Chase riff: answer | 8-bit harp |  |
+| 49 | Pickup into the answer | 8-bit harp |  |
+| 50–51 | Chase riff: answer | 8-bit harp |  |
+| 54–55 | Chase riff: answer | 8-bit harp |  |
+| 57 | Pickup into the answer | 8-bit harp |  |
+| 58–59 | Chase riff: answer | 8-bit harp |  |
+| 62–63 | Chase riff: answer | 8-bit harp |  |
+| 65 | Pickup into the answer | 8-bit harp |  |
+| 66–67 | Chase riff: answer | 8-bit harp |  |
+
+## Your controls
+
+- **1** (`btn1` or `touch1`): First answer, bar 1, plays once
+- **2** (`btn2` or `touch2`): First answer, bar 2, plays once
+- **3** (`btn3` or `touch3`): Pickup C D + ending, bar 1, plays once
+- **4** (`btn4` or `touch4`): Ending, bar 2, plays once
+
+Four phrases, plus a switch that sends `switch` for analog/digital. Control 3 starts on the "&" of beat 4, right BEFORE bars 23, 31, 42, 50, 58 and 66 (that is the C D pickup).
+
+## Your files
+
+- **z_sketch**: open `z_sketch.pde` in Processing, hit Run. Keep all 4 tabs together in the folder.
+- **z_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different from GitHub, keep yours and send it to Enzo.
+
+The sounds are stand-ins until we get Sandi's files. How to swap them is at the top of `sound.pde`.
+
+---
+
+<details><summary>Old README (before 11/30, don't use)</summary>
+
 # Z's instrument
 
 **Part:** Lead melody, bars 5–6 (call + third answer)
@@ -28,3 +75,5 @@ note("<[d#5 ~ c5 ~ d5 ~ a#4 c5@3 d5@2 d#5 ~ f5 ~] [g5 ~ d6@3 ~ a#5@7 ~ ~ ~]>").s
 These start as copies of the starter code. Change whatever you want, it's yours. Want touch keys or an LED instead? Copy the code from `board/touch_board` or `board/led_starter` into your board file.
 
 See `instruments/enzo` for an example.
+
+</details>

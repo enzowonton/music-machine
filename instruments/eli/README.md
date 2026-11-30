@@ -1,3 +1,32 @@
+# Eli: Scratch + Twinkle
+
+From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
+
+## When you play
+
+| Bars | Part | Sound | Fade |
+|---|---|---|---|
+| 32 | RECORD SCRATCH | record scratch |  |
+| 34–35 | TWINKLE REMIX | synth pad |  |
+
+## Your controls
+
+- **1** (`btn1` or `touch1`): Record scratch, plays once
+- **2** (`btn2` or `touch2`): Twinkle remix (2 bars), plays once
+
+Control 1 on beat 3 of bar 32. Control 2 on beat 1 of bar 34, it plays both bars. The echo on Twinkle is not in the stand-in sound.
+
+## Your files
+
+- **eli_sketch**: open `eli_sketch.pde` in Processing, hit Run. Keep all 4 tabs together in the folder.
+- **eli_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different from GitHub, keep yours and send it to Enzo.
+
+The sounds are stand-ins until we get Sandi's files. How to swap them is at the top of `sound.pde`.
+
+---
+
+<details><summary>Old README (before 11/30, don't use)</summary>
+
 # Eli's instrument
 
 **Part:** Au Claire de la Lune low notes, under Liana's melody (bars 1–16)
@@ -40,3 +69,5 @@ note(`<
 These start as copies of the starter code. Change whatever you want, it's yours. Want touch keys or an LED instead? Copy the code from `board/touch_board` or `board/led_starter` into your board file.
 
 See `instruments/enzo` for an example.
+
+</details>

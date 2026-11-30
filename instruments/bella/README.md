@@ -1,3 +1,35 @@
+# Bella: Kick + snare
+
+From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
+
+## When you play
+
+| Bars | Part | Sound | Fade |
+|---|---|---|---|
+| 17–32 | Kick + snare | acoustic drums |  |
+| 35 | Kick + snare | 909 drum machine | fade in |
+| 36–67 | Kick + snare | 909 drum machine |  |
+
+## Your controls
+
+- **1** (`btn1` or `touch1`): Acoustic kick, plays once
+- **2** (`btn2` or `touch2`): Acoustic snare, plays once
+- **3** (`btn3` or `touch3`): 909 kick, plays once
+- **4** (`btn4` or `touch4`): 909 snare, plays once
+
+Your 4 pads: 1-2 for the analog half, 3-4 for the digital half. Kick on 1, 3 and the "&" of 3, snare on 2 and 4. Bar 35: 909 kick on 1, 2, 3, 4, 4&, getting louder. **If you already have a version that works, keep it and send it to Enzo. This is not based on your code yet.**
+
+## Your files
+
+- **bella_sketch**: open `bella_sketch.pde` in Processing, hit Run. Keep all 4 tabs together in the folder.
+- **bella_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different from GitHub, keep yours and send it to Enzo.
+
+The sounds are stand-ins until we get Sandi's files. How to swap them is at the top of `sound.pde`.
+
+---
+
+<details><summary>Old README (before 11/30, don't use)</summary>
+
 # Bella's instrument
 
 **Part:** Drums: kick + snare
@@ -28,3 +60,5 @@ s("<[bd ~ ~ ~ bd bd ~ ~] [bd ~ ~ ~ bd bd ~ ~]>, ~ ~ sd ~ ~ ~ sd ~")
 These start as copies of the starter code. Change whatever you want, it's yours. Want touch keys or an LED instead? Copy the code from `board/touch_board` or `board/led_starter` into your board file.
 
 See `instruments/enzo` for an example.
+
+</details>

@@ -1,9 +1,9 @@
 # Instruments
 
-Everyone has a folder here with their own copy of the starter code, already named so it opens right away.
+Everyone has a folder here with their own sketch for Moon to Moon, plus a board file, already named so it opens right away.
 
 - bella, daniel, devin, eli, enzo, liana, rafael, sunni, therese, z
-- **enzo** is the example, check it out to see what changing the starter looks like
+- The look, board and sound tabs are the same in everyone's sketch
 
 ## How to use your folder
 

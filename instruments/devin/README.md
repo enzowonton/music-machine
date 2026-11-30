@@ -1,3 +1,35 @@
+# Devin: Bass line
+
+From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
+
+## When you play
+
+| Bars | Part | Sound | Fade |
+|---|---|---|---|
+| 13–16 | Bass line | upright bass | fade in |
+| 17–32 | Bass line | upright bass |  |
+| 35 | Bass line | saw bass | fade in |
+| 36–67 | Bass line | saw bass |  |
+| 68–71 | Bass line | saw bass | fade out |
+
+## Your controls
+
+- **1** (`btn1` or `touch1`): Bass loop (2 bars), loops while you hold it
+- **2** (`btn2` or `touch2`): Ending (4 bars), loops while you hold it
+
+Hold control 1 for the bass loop. Let go halfway through bar 32 (STOP on 3). Hold it for bar 35 alone, then press again at bar 36. Control 2 is the ending (bars 68-71). For the fades, put your volume control's name in `VOLUME_KNOB`, or use up/down.
+
+## Your files
+
+- **devin_sketch**: open `devin_sketch.pde` in Processing, hit Run. Keep all 4 tabs together in the folder.
+- **devin_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different from GitHub, keep yours and send it to Enzo.
+
+The sounds are stand-ins until we get Sandi's files. How to swap them is at the top of `sound.pde`.
+
+---
+
+<details><summary>Old README (before 11/30, don't use)</summary>
+
 # Devin's instrument
 
 **Part:** Bass pulse (plays the whole song)
@@ -29,3 +61,5 @@ note("<[a#1 c2 c2 c2 a#1 c2 d#2 c2] [f1 g1 g1 g1 f1 g1 a#1 g1]>")
 These start as copies of the starter code. Change whatever you want, it's yours. Want touch keys or an LED instead? Copy the code from `board/touch_board` or `board/led_starter` into your board file.
 
 See `instruments/enzo` for an example.
+
+</details>

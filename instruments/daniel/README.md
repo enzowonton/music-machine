@@ -1,3 +1,53 @@
+# Daniel: Hi-hats + crashes
+
+From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
+
+## When you play
+
+| Bars | Part | Sound | Fade |
+|---|---|---|---|
+| 13–16 | Hi-hats | acoustic drums | fade in |
+| 17–32 | Hi-hats | acoustic drums |  |
+| 33 | GLASS SHATTER | glass shatter recording |  |
+| 35 | GLASS SHATTER | glass shatter recording |  |
+| 36–52 | Hi-hats | 909 drum machine |  |
+| 53 | METAL CRASH + Hi-hats | metal crash recording + 909 drum machine |  |
+| 54 | Hi-hats | 909 drum machine |  |
+| 55 | METAL CRASH + Hi-hats | metal crash recording + 909 drum machine |  |
+| 56 | Hi-hats | 909 drum machine |  |
+| 57 | METAL CRASH + Hi-hats | metal crash recording + 909 drum machine |  |
+| 58 | Hi-hats | 909 drum machine |  |
+| 59 | METAL CRASH + Hi-hats | metal crash recording + 909 drum machine |  |
+| 60 | Hi-hats | 909 drum machine |  |
+| 61 | METAL CRASH + Hi-hats | metal crash recording + 909 drum machine |  |
+| 62 | Hi-hats | 909 drum machine |  |
+| 63 | METAL CRASH + Hi-hats | metal crash recording + 909 drum machine |  |
+| 64 | Hi-hats | 909 drum machine |  |
+| 65 | METAL CRASH + Hi-hats | metal crash recording + 909 drum machine |  |
+| 66 | Hi-hats | 909 drum machine |  |
+| 67 | METAL CRASH + Hi-hats | metal crash recording + 909 drum machine |  |
+| 68–71 | Hi-hats | 909 drum machine | fade out |
+
+## Your controls
+
+- **1** (`btn1` or `touch1`): Hats loop (2 bars), press to start, press again to stop
+- **2** (`btn2` or `touch2`): One hat, plays once
+- **3** (`btn3` or `touch3`): Glass shatter, plays once
+- **4** (`btn4` or `touch4`): Metal crash, plays once
+
+Control 1 starts and stops the hats loop. Stop it halfway through bar 32. Restart at bar 36. Glass on beat 1 of bars 33 and 35. Metal on beat 1 of bars 53, 55, 57, 59, 61, 63, 65 and 67. Fade with your volume control (name it in `VOLUME_KNOB`) or up/down.
+
+## Your files
+
+- **daniel_sketch**: open `daniel_sketch.pde` in Processing, hit Run. Keep all 4 tabs together in the folder.
+- **daniel_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different from GitHub, keep yours and send it to Enzo.
+
+The sounds are stand-ins until we get Sandi's files. How to swap them is at the top of `sound.pde`.
+
+---
+
+<details><summary>Old README (before 11/30, don't use)</summary>
+
 # Daniel's instrument
 
 **Part:** Drums: hi-hats
@@ -28,3 +78,5 @@ s("<[hh*16] [hh*14 oh ~]>")
 These start as copies of the starter code. Change whatever you want, it's yours. Want touch keys or an LED instead? Copy the code from `board/touch_board` or `board/led_starter` into your board file.
 
 See `instruments/enzo` for an example.
+
+</details>

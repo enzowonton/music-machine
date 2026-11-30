@@ -4,9 +4,8 @@ Starter code for our IXD 360 Music Machine. Grab it, get sound coming out of you
 
 **How it works:** you press, touch or turn something → your ESP32 (HUZZAH32) reads it → sends a word over USB → Processing on your laptop plays the sound. Every instrument is its own loop, no networking between us.
 
-**The show:** Analog / Digital. Liana's real guitar opens, Turing's 1951 computer music turns it digital, the two sides face off, then Rafael's AI robot brings them together.
+**The show:** Moon to Moon, Analog / Digital. Liana's real guitar opens, the machines take over, and it comes back to the guitar.
 
-**Goal for Tue Nov 10 (Code Checkpoint):** every player has a control making sound on their own laptop.
 
 ## New to GitHub? Start here
 
@@ -53,24 +52,21 @@ Starter code for our IXD 360 Music Machine. Grab it, get sound coming out of you
 
 ## Try it with no board
 
-- Open `processing/starter_sketch/starter_sketch.pde` and hit Run
-- Keys **1 2 3 4** = drums, **a s d f g h j k l** = notes, arrows = knobs
+- Open your own `instruments/your-name/your-name_sketch/your-name_sketch.pde` and hit Run
+- Number keys = your controls, **M** = analog/digital, up/down = volume, **S** = stop
 - If you hear sound, your laptop's ready
 
 ## Hook up your board
 
 - Plug in the HUZZAH32, open one of the board sketches, pick the port under Tools → Port (usually has `usbserial` in the name), Upload
 - Open Serial Monitor at **115200** and press stuff. You should see `btn1`, `knob1:57`, etc.
-- **Close Serial Monitor**, then run starter_sketch. Only one app can use the port at a time.
+- **Close Serial Monitor**, then run your sketch. Only one app can use the port at a time.
 - Wiring notes are at the top of each board file
 
 ## Make it yours
 
-- **Your folder is already made:** `instruments/your-name/` has your own board file and sketch, ready to open
-- **See `instruments/enzo`** for an example of changing the starter
-- Swap the sounds: drop your own .wav files in your sketch's `data` folder and change `SAMPLE_FILES`
-- Add your own words: look for `ADD YOUR OWN HERE` in both files
-- How to get your code back on GitHub is in `instruments/README.md`
+- Only edit the tab with your name. `mySounds()` lists your controls in order: the first is `btn1` or `touch1`, and so on.
+- Already have working code? **Don't overwrite it.** Send it to Enzo and we'll merge it.
 
 ## Message format
 
@@ -80,45 +76,39 @@ Board sends one line per thing that happened, at 115200:
 - **More than one value:** comma separated, like `LR:40,UD:80`
 - **Laptop → board:** the sketch sends `flash` every time a sound plays (led_starter uses it)
 
+## How the show works
+
+1. Everyone opens Sandi's cue screen (the link is in Discord) and signs in, and picks their name.
+2. Open your Processing sketch too. Only Sandi presses Start.
+3. Every cue screen counts in together and tells you when to play. **You still play your own part.** The cue screen doesn't start or control your Processing sketch.
+4. During bars 33–34, flip your sketch to digital: press **M**, or use your switch. The new sound starts with the next thing you play. Devin, Bella and Daniel play again as early as bar 35.
+5. Turn on "Set time automatically" on your laptop so the screens line up. Click is for earbuds. Leave Guide track off for the real show.
+
 ## Shared settings
 
-- **Tempo:** 125 bpm (same as "Chase" by Giorgio Moroder)
-- **Key:** C minor
-- **Chords:** see "Song" below (Sandi's Chase sketch). Calm parts use half-time drums.
-- Already set at the top of starter_sketch (`BPM`, `ROOT_NOTE`, `SCALE`)
-- To practice at 125, use a metronome app. For the show we'll need one shared click everyone hears, still figuring that out.
-- Touch notes use C minor pentatonic (C Eb F G Bb), which always sounds right in C minor. There's a line under it if you want all 7 notes.
-- Don't change tempo or key on your own, ask in Discord so we all stay together
+- **Tempo:** 125 bpm. Don't change it on your own, ask in Discord.
+- **The look:** `look.pde`, `board.pde` and `sound.pde` are identical in everyone's sketch so we look like one group. Only edit the tab with your name. Enzo: the masters are in `shared/`, run `shared/sync.sh` after changing them.
+- **Sounds are stand-ins for now.** Drop a recording in your `data` folder to replace one (how is at the top of `sound.pde`).
 
 ## Song
 
-The show song is `score/claire_into_chase_original_notes.js`: Au Claire de la Lune on guitar, then it turns into "Chase" (Giorgio Moroder). To hear it, paste the whole file into [strudel.cc](https://strudel.cc) and press Ctrl+Enter. Sandi's original Chase sketch is still in `score/chase_strudel.js`.
+**Moon to Moon**: 125 bpm, 76 bars, about 2:26. Analog sounds first, digital sounds in the second part, then back to Liana's guitar. The cue screen is the real plan. If this table and the cue screen disagree, trust the cue screen.
 
-Everything is 125 bpm, 1 bar = 4 beats.
-
-| Song bars | What happens | About |
+| Bars | What happens | Sounds |
 |---|---|---|
-| 1–12 | Au Claire de la Lune, guitar alone (original notes, C major) | 23 sec |
-| 13–16 | Last line of Au Claire, while Devin's bass and Daniel's hats fade in underneath | 8 sec |
-| 17–48 | Chase, everyone in (C minor). The 8-bar lead plays 4 times | 61 sec |
+| 1–12 | Au Claire de la Lune | Analog |
+| 13–16 | Chase creeps in | Analog |
+| 17–31 | Chase | Analog |
+| 32 | Record scratch, everyone stops on beat 3 | Eli |
+| 33 | Everyone stops, glass shatter | Daniel |
+| 34–35 | Turing interlude: Twinkle remix | **Switch to digital here** |
+| 36–51 | Chase again: the harp duel | Digital (Sunni stays folk harp) |
+| 52–59 | Digital takes over | Digital |
+| 60–67 | Teaching and being taught | Digital |
+| 68–71 | Fading back to analog | Liana's real guitar, digital fading under it |
+| 72–76 | Au Claire: the finish | Analog (real guitar) |
 
-Here's who plays what. Your notes and strudel line are in your own folder's README.
-
-| Part | Who | When | Notes |
-|---|---|---|---|
-| Au Claire melody | Liana (real guitar) | Bars 1–16 | C C C D · E – D – · C E D D · C (twice) · D D D D · A – A – · D C B A · G · then the first line again |
-| Au Claire low notes | Eli | Bars 1–16 | One per bar: C G C/G C (twice) · G F G G · C G C/G C |
-| Bass pulse | Devin | Fades in bars 13–16, full from 17 | Bar 1: Bb C C C Bb C Eb C · Bar 2: F G G G F G Bb G |
-| Drums: hi-hats | Daniel | Fade in bars 13–16, full from 17 | Fast 16th closed hats · open hat at the end of bar 2 |
-| Drums: kick + snare | Bella | From bar 17 | Kick on 1, 3 and the "and" of 3 · snare on 2 and 4 |
-| Pluck arp | Enzo | From bar 17 | One note per bar, repeated fast: C, D, Eb, D |
-| Pad chords (held) | Therese | From bar 17 | G+C · G+D · G+C+Eb · G+Bb+D |
-| Lead, bars 1–2 (call + answer 1) | Sunni | From bar 17 | Eb C D Bb C D Eb F · G D Bb |
-| Lead, bars 3–4 (call + answer 2) | Liana | From bar 17 | Eb C D Bb C D Eb F · G Bb F |
-| Lead, bars 5–6 (call + answer 3) | Zitlali | From bar 17 | Same notes as Sunni, with a different sound |
-| Lead, bars 7–8 (ending) | Rafael | From bar 17 | C D pickup at the end of bar 6, then Eb D C D C Bb · C G F |
-
-Lead bar numbers count from where Chase starts (song bar 17). Au Claire uses C major (C D E F G A B); Chase uses C minor (C D Eb F G Ab Bb).
+Your own bars, sounds and controls are in your folder's README. The old plan is in `score/old_song_plan_before_11-30.md`, and the other files in `score/` are old versions too.
 
 ## Sensors
 
@@ -133,6 +123,10 @@ Lead bar numbers count from where Chase starts (song bar 17). Au Claire uses C m
 - **Daniel** – performance setup (laptops, cables, sound check)
 
 ## Stuck?
+
+- **"The package processing.sound does not exist":** install the Sound library (Set up once, above)
+- **"mySounds / drawLook does not exist":** a tab is missing. All 4 .pde files have to be in the same folder
+- **Volume or sound jumps around:** an unplugged knob sends random numbers. Leave `VOLUME_KNOB` as "" until it is wired
 
 - **No sound:** check the Sound library is installed and your laptop volume is up
 - **"Couldn't open port":** Serial Monitor is still open, close it

@@ -1,3 +1,32 @@
+# Rafael: Swells: glass, then AI
+
+From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
+
+## When you play
+
+| Bars | Part | Sound | Fade |
+|---|---|---|---|
+| 13–32 | Glass swell | glass harmonica |  |
+| 36–67 | AI swell | filter-sweep synth |  |
+
+## Your controls
+
+- **1** (`btn1` or `touch1`): 4-bar swell, plays once
+- **2** (`btn2` or `touch2`): Cut (silence), plays once
+
+Control 1 starts a 4-bar swell. Start one at bars 13, 17, 21, 25, 29, then 36, 40, 44, 48, 52, 56, 60, 64, each a bit louder. The bar 29 swell is cut off by the scratch halfway through bar 32: control 2 cuts it. **Sandi's page gives no pitch for the swells, so C + G is a placeholder.**
+
+## Your files
+
+- **rafael_sketch**: open `rafael_sketch.pde` in Processing, hit Run. Keep all 4 tabs together in the folder.
+- **rafael_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different from GitHub, keep yours and send it to Enzo.
+
+The sounds are stand-ins until we get Sandi's files. How to swap them is at the top of `sound.pde`.
+
+---
+
+<details><summary>Old README (before 11/30, don't use)</summary>
+
 # Rafael's instrument
 
 **Part:** Chase lead ending, bars 7–8 (+ the quick C D pickup at the end of bar 6)
@@ -28,3 +57,5 @@ note("<[~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ c6 d6] [d#6@5 ~ d6 c6 d6@5 ~ c6 a#5] [c6 ~ g
 These start as copies of the starter code. Change whatever you want, it's yours. Want touch keys or an LED instead? Copy the code from `board/touch_board` or `board/led_starter` into your board file.
 
 See `instruments/enzo` for an example.
+
+</details>
