@@ -10,7 +10,7 @@
 
 ## Your part in the song
 
-From `score/chase_strudel.js` (125 bpm, C minor).
+From `score/claire_into_chase_original_notes.js` (125 bpm). You come in early: in **bars 13–16** your hats start silent and get louder under the last line of Au Claire de la Lune, then play full from bar 17 to the end.
 
 Fast 16th-note closed hats, with an open hat at the end of bar 2. 2 bars, loops.
 

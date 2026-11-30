@@ -10,7 +10,7 @@
 
 ## My part in the song
 
-From `score/chase_strudel.js` (125 bpm, C minor).
+From `score/claire_into_chase_original_notes.js` (125 bpm). The song opens with 16 bars of Au Claire de la Lune. You come in at **bar 17**, when Chase starts (C minor). Your part loops from there to the end.
 
 One note per bar repeated in 16ths: C, D, Eb, D. 4 bars, loops. Played on `synth_piano`: hold key 1, 2, 3, 2 for one bar each.
 

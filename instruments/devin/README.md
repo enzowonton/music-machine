@@ -10,7 +10,7 @@
 
 ## Your part in the song
 
-From `score/chase_strudel.js` (125 bpm, C minor).
+From `score/claire_into_chase_original_notes.js` (125 bpm). You come in early: in **bars 13–16** your bass fades in quietly under the last line of Au Claire de la Lune (start soft, get louder and brighter), then plays full from bar 17 to the end.
 
 8th notes, 2 bars, loops. Bar 1: Bb C C C Bb C Eb C · Bar 2: F G G G F G Bb G
 

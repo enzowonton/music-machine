@@ -10,7 +10,7 @@
 
 ## Your part in the song
 
-From `score/chase_strudel.js` (125 bpm, C minor).
+From `score/claire_into_chase_original_notes.js` (125 bpm). The song opens with 16 bars of Au Claire de la Lune. You come in at **bar 17**, when Chase starts (C minor). Your part loops from there to the end.
 
 Same notes as Sunni's bars 1–2, played with a different sound: Eb C D Bb C D Eb F, then G, high D, Bb. Your last Bb is cut a little short because the ending (bars 7–8) starts with two quick notes (C D) at the very end of bar 6.
 

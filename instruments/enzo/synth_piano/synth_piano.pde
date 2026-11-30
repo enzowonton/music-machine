@@ -1,25 +1,27 @@
 // ─────────────────────────────────────────────
 // synth_piano.pde
-// Music Machine: Enzo's synth piano (bass part)
+// Music Machine: Enzo's synth piano (pluck arp part)
+//
+// The strudel line this plays:
+//   note("<[c5*16] [d5*16] [d#5*16] [d5*16]>").s("square").lpf(2000).decay(0.08).sustain(0)
+//   = 4 bars, one note per bar, plucked in 16ths: C, D, Eb, D
+//
+// HOW TO PLAY IT: hold a key and it plucks that note in 16ths at 125 bpm.
+//   bar 1: hold 1 (C)   bar 2: hold 2 (D)   bar 3: hold 3 (Eb)   bar 4: hold 2 (D)
+//   the 16 dots on screen count the plucks so you know when to switch
 //
 // RECEIVE messages from enzo_board over USB (serial, 115200)
-// USE them to play a warm synth bass and draw a glowing piano on screen
-//
-// From the board:
-//   btn1 .. btn4     ->  bass notes A, F, C, G (our chords Am F C G)
-//   btn5 .. btn8     ->  higher melody notes A, C, D, E
-//                        every note holds as long as you hold the key
+//   btn1 .. btn3     ->  C5, D5, Eb5 (btn4 / btn5 do nothing right now)
 //   knob1:0..100     ->  volume (the slider)
-//   knob2:0..100     ->  pitch (the dial): middle = in tune,
-//                        turn left = lower, right = higher (up to 1 octave)
 // To the board:
-//   flash            ->  LED blinks on every new note
+//   flash            ->  LED blinks on every pluck
 //
 // No board plugged in? It still runs. Use the keyboard:
-//   1 .. 8           ->  the 8 keys
-//   up / down        ->  volume      left / right  ->  pitch dial
+//   1 .. 3           ->  the 3 keys
+//   up / down        ->  volume
 //
 // Needs the Sound library: Sketch > Import Library > Manage Libraries > "Sound"
+// The Chase bass version of this sketch is saved in ../synth_piano_chase_bass
 // ─────────────────────────────────────────────
 
 import processing.sound.*;
@@ -29,32 +31,25 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 
 // ── SHARED SETTINGS (ask in Discord before changing) ──
 
-final int BPM = 125;   // our tempo (key is C minor, these bass notes are still the old A minor ones)
+final int BPM = 125;   // our tempo, key is C minor (Chase by Giorgio Moroder)
 
 
 // ── YOUR SETTINGS ────────────────────────────
 
-// the 8 keys, left to right.
-// 1-4 bass, MIDI numbers: 45 = A2, 41 = F2, 48 = C3, 43 = G2
-// 5-8 melody (A minor pentatonic, an octave up): 57 = A3, 60 = C4, 62 = D4, 64 = E4
-final int NUM_KEYS = 8;
-final int[]    KEY_NOTES  = {45, 41, 48, 43, 57, 60, 62, 64};
-final String[] KEY_LABELS = {"A", "F", "C", "G", "A", "C", "D", "E"};
-final String[] KEY_CHORDS = {"Am", "F", "C", "G", "", "", "", ""};   // chord names show for bass keys
+// the 3 keys, low to high. MIDI numbers: 72 = C5, 74 = D5, 75 = Eb5 (d#5 in strudel)
+final int NUM_KEYS = 3;
+final int[]    KEY_NOTES  = {72, 74, 75};
+final String[] KEY_LABELS = {"C", "D", "Eb"};
 
-// pitch dial: how far it bends at each end, in semitones (12 = one octave)
-final float BEND_RANGE = 12;
-// around the middle the dial snaps to perfectly in tune, so you can find "normal" easily
-final float DIAL_DEADZONE = 6;     // in dial units (0-100)
+// plucks per beat: 4 = 16th notes (the *16 per bar in strudel)
+final int STEPS_PER_BEAT = 4;
+final int STEPS_PER_BAR  = 16;
 
-// how bright the synth sounds: lower = darker / rounder, higher = buzzier
-final float FILTER_CUTOFF = 900;   // try 400 to 3000
+// .lpf(2000): how bright the square wave is. lower = darker
+final float FILTER_CUTOFF = 2000;
 
-// how loud the sub (one octave lower, smooth) is under the main buzz
-final float SUB_LEVEL = 0.6;       // 0 = off, 1 = loud
-
-// how fast notes fade in / out: bigger = snappier, smaller = softer
-final float FADE_SPEED = 0.3;      // try 0.05 to 0.6
+// .decay(0.08).sustain(0): each pluck fades to silence in this many seconds
+final float DECAY = 0.08;   // try 0.04 (tighter) to 0.2 (longer)
 
 // leave as -1 to auto-find the board. if it picks the wrong port,
 // look at the list printed in the console and put that number here.
@@ -64,21 +59,18 @@ final int PORT_INDEX = -1;
 // ── SOUND ────────────────────────────────────
 
 Sound master;
-SawOsc buzz;        // main synth tone
-SawOsc buzz2;       // same note, slightly detuned, makes it thick
-SinOsc sub;         // smooth tone one octave down
-LowPass filter;
+SqrOsc square;      // .s("square")
+LowPass filter;     // .lpf(2000)
 
-float volume = 0.8;     // slider
-float amp = 0;          // how loud the note is right now
-float ampTarget = 0;    // where it's fading to
-float currentFreq = 110;
-int currentMidi = 45;
-float bend = 0;          // semitones from the pitch dial
-float bendSmooth = 0;    // eases toward bend so turning sounds smooth
+float volume = 0.8;          // slider
+volatile int playing = -1;   // which key is sounding, -1 = none
+boolean[] held = new boolean[NUM_KEYS];
 
-boolean[] held = new boolean[NUM_KEYS];   // which keys are down
-int playing = -1;                   // which key is sounding, -1 = none
+// the clock runs on its own thread so the 16ths stay steady
+volatile int pluckCount = 0;   // goes up by 1 every pluck
+volatile int stepInBar = -1;   // 0..15, which pluck of the bar we're on
+volatile float amp = 0;        // how loud the pluck is right now (for the visuals)
+int pluckCountSeen = 0;        // draw() compares this to pluckCount
 
 
 // ── SERIAL ───────────────────────────────────
@@ -90,9 +82,8 @@ ConcurrentLinkedQueue<String> inbox = new ConcurrentLinkedQueue<String>();
 
 // ── VISUALS ──────────────────────────────────
 
-float[] glow = new float[NUM_KEYS];       // each key's light, fades out after you let go
+float[] glow = new float[NUM_KEYS];
 float volumeShown = 80;
-float dialShown = 50;
 float wavePhase = 0;
 ArrayList<Ripple> ripples = new ArrayList<Ripple>();
 color[] keyColors;
@@ -104,30 +95,23 @@ void setup() {
   textFont(createFont("Helvetica-Bold", 20));
 
   keyColors = new color[] {
-    color(255, 160, 40),   // A  amber
-    color(40, 200, 130),   // F  green
-    color(80, 140, 255),   // C  blue
-    color(220, 90, 220),   // G  pink
-    color(255, 110, 90),   // melody A  coral
-    color(120, 220, 230),  // melody C  aqua
-    color(250, 220, 90),   // melody D  yellow
-    color(170, 140, 255)   // melody E  lavender
+    color(80, 140, 255),   // C   blue
+    color(220, 90, 220),   // D   pink
+    color(255, 160, 40)    // Eb  amber
   };
 
   master = new Sound(this);
   master.volume(volume);
 
-  buzz  = new SawOsc(this);
-  buzz2 = new SawOsc(this);
-  sub   = new SinOsc(this);
-  buzz.amp(0);  buzz2.amp(0);  sub.amp(0);
-  buzz.play();  buzz2.play();  sub.play();
+  square = new SqrOsc(this);
+  square.amp(0);
+  square.play();
 
   filter = new LowPass(this);
-  filter.process(buzz, FILTER_CUTOFF);
-  // (buzz2 stays unfiltered but quiet, it adds a little edge)
+  filter.process(square, FILTER_CUTOFF);
 
   connectToBoard();
+  thread("clock");
 }
 
 
@@ -136,27 +120,82 @@ void draw() {
   String msg;
   while ((msg = inbox.poll()) != null) handleMessage(msg);
 
-  // fade the note in / out so it never clicks
-  amp += (ampTarget - amp) * FADE_SPEED;
-  buzz.amp(amp * 0.45);
-  buzz2.amp(amp * 0.12);
-  sub.amp(amp * SUB_LEVEL * 0.5);
-
-  // pitch dial: glide toward the dial's bend and retune the note
-  bendSmooth += (bend - bendSmooth) * 0.25;
-  setPitch();
+  // a new pluck happened since last frame: ripple + LED
+  if (pluckCount != pluckCountSeen) {
+    pluckCountSeen = pluckCount;
+    int p = playing;
+    if (p >= 0) {
+      ripples.add(new Ripple(keyCenterX(p), keyTopY(), keyColors[p]));
+      sendToBoard("flash");
+      glow[p] = 1;
+    }
+  }
 
   for (int i = 0; i < NUM_KEYS; i++) {
-    if (held[i]) glow[i] = 1;
-    else glow[i] *= 0.9;
+    if (!held[i]) glow[i] *= 0.88;
+    else glow[i] = max(glow[i] * 0.9, 0.55);   // held keys stay lit, flash on each pluck
   }
 
   background(12, 12, 18);
   drawWave();
   drawRipples();
-  drawChordRow();
+  drawNoteName();
+  drawStepDots();
   drawKeys();
   drawStatus();
+}
+
+
+// ── CLOCK (runs on its own thread) ───────────
+// plucks every 16th while a key is held, and shapes each pluck:
+// instant attack, then straight down to silence over DECAY seconds
+
+void clock() {
+  double stepMs = 60000.0 / BPM / STEPS_PER_BEAT;   // 120 ms at 125 bpm
+  double nextStep = 0;
+  double pluckStart = -1;
+  boolean wasPlaying = false;
+
+  while (true) {
+    double now = System.nanoTime() / 1e6;
+    int p = playing;
+
+    if (p >= 0) {
+      if (!wasPlaying) {          // first key down: pluck right away, start counting the bar
+        nextStep = now;
+        stepInBar = -1;
+        wasPlaying = true;
+      }
+      if (now >= nextStep) {
+        square.freq(midiToFreq(KEY_NOTES[p]));
+        pluckStart = now;
+        stepInBar = (stepInBar + 1) % STEPS_PER_BAR;
+        pluckCount++;
+        nextStep += stepMs;
+        if (now - nextStep > stepMs) nextStep = now + stepMs;   // fell behind, catch up
+      }
+    } else if (wasPlaying) {
+      wasPlaying = false;
+      stepInBar = -1;
+    }
+
+    // the pluck shape (.decay(0.08).sustain(0))
+    float a = 0;
+    if (pluckStart >= 0) {
+      double t = (now - pluckStart) / 1000.0;
+      if (t < 0.002)      a = (float) (t / 0.002);            // 2 ms fade in so it doesn't click
+      else if (t < DECAY) a = (float) (1 - (t - 0.002) / (DECAY - 0.002));
+    }
+    amp = a;
+    square.amp(a * 0.35);   // square waves are loud, keep it under the others
+
+    delay(1);
+  }
+}
+
+
+float midiToFreq(int midi) {
+  return 440 * pow(2, (midi - 69) / 12.0);
 }
 
 
@@ -193,15 +232,10 @@ void handleWord(String word) {
 
   if (!up) {
     held[i] = true;
-    noteOn(i);
+    playing = i;   // switching keys mid-bar keeps the 16ths in time
   } else {
     held[i] = false;
-    if (i == playing) {
-      // like a real synth: if you're still holding another key, go back to it
-      int other = lastHeldKey();
-      if (other >= 0) noteOn(other);
-      else noteOff();
-    }
+    if (i == playing) playing = lastHeldKey();   // go back to another held key, or stop
   }
 }
 
@@ -212,7 +246,7 @@ int lastHeldKey() {
 }
 
 
-// ── USE: SLIDER + DIAL ───────────────────────
+// ── USE: SLIDER ──────────────────────────────
 
 void handleValue(String name, float value) {
   if (Float.isNaN(value)) return;
@@ -221,40 +255,6 @@ void handleValue(String name, float value) {
     volume = value / 100.0;
     master.volume(volume);
   }
-  else if (name.equals("knob2")) {
-    dialShown = value;
-    float off = value - 50;
-    if (abs(off) <= DIAL_DEADZONE) bend = 0;
-    else bend = map(abs(off), DIAL_DEADZONE, 50, 0, BEND_RANGE) * (off < 0 ? -1 : 1);
-  }
-}
-
-
-// ── SOUND ────────────────────────────────────
-
-void noteOn(int i) {
-  currentMidi = KEY_NOTES[i];
-  setPitch();
-  ampTarget = 1;
-  playing = i;
-
-  ripples.add(new Ripple(keyCenterX(i), keyTopY(), keyColors[i]));
-  sendToBoard("flash");   // SEND: LED blinks
-}
-
-
-void noteOff() {
-  ampTarget = 0;
-  playing = -1;
-}
-
-
-// the note's pitch plus whatever the dial adds
-void setPitch() {
-  currentFreq = 440 * pow(2, (currentMidi + bendSmooth - 69) / 12.0);
-  buzz.freq(currentFreq);
-  buzz2.freq(currentFreq * 1.006);   // slight detune = thicker sound
-  sub.freq(currentFreq / 2);
 }
 
 
@@ -267,63 +267,77 @@ void sendToBoard(String word) {
 
 // ── SCREEN ───────────────────────────────────
 
-// layout of the 4 big keys
+// layout of the 3 big keys
 float keysLeft()     { return 60; }
 float keyWidth()     { return (width - 120) / (float) NUM_KEYS; }
-float keyTopY()      { return 300; }
-float keyHeight()    { return 230; }
+float keyTopY()      { return 330; }
+float keyHeight()    { return 200; }
 float keyCenterX(int i) { return keysLeft() + keyWidth() * i + keyWidth() / 2; }
 
 
-// the sound wave across the top, moves with the note
+// a square wave across the top, jumps with every pluck
 void drawWave() {
-  color c = playing >= 0 ? keyColors[playing] : color(90, 90, 110);
+  int p = playing;
+  color c = p >= 0 ? keyColors[p] : color(90, 90, 110);
   float level = max(amp, 0.04);
-  float cycles = constrain(map(currentFreq, 50, 400, 2.5, 9), 2, 10);   // higher note = tighter wave
-  wavePhase += 0.04 + amp * 0.06;
+  float cycles = p >= 0 ? map(KEY_NOTES[p], 72, 75, 6, 7.5) : 6;
+  wavePhase += 0.03;
 
   noFill();
   strokeWeight(3);
   stroke(red(c), green(c), blue(c), 60 + 195 * amp);
   beginShape();
-  for (float x = 40; x <= width - 40; x += 4) {
+  float lastY = 0;
+  for (float x = 40; x <= width - 40; x += 2) {
     float t = (x - 40) / (width - 80) * cycles + wavePhase;
-    float saw = 2 * (t - floor(t + 0.5));          // sawtooth: the buzz
-    float smooth = sin(t * TWO_PI);                 // sine: the sub
-    float y = lerp(smooth, saw, 0.55) * 70 * level;
-    vertex(x, 150 + y);
+    float sq = (t - floor(t)) < 0.5 ? 1 : -1;   // square: flat top, flat bottom
+    float y = sq * 60 * level;
+    if (x > 40 && y != lastY) vertex(x, 140 + lastY);   // straight up / down edges
+    vertex(x, 140 + y);
+    lastY = y;
   }
   endShape();
   noStroke();
 }
 
 
-// the chord progression, current chord lit up
-void drawChordRow() {
+// the note you're playing, big in the middle
+void drawNoteName() {
+  int p = playing;
+  if (p < 0) return;
   textAlign(CENTER, CENTER);
-  for (int i = 0; i < NUM_KEYS; i++) {
-    if (KEY_CHORDS[i].length() == 0) continue;
-    float x = keyCenterX(i);
-    boolean on = (i == playing);
-    fill(on ? keyColors[i] : color(255, 40));
-    textSize(on ? 46 : 28);
-    text(KEY_CHORDS[i], x, 255);
+  fill(keyColors[p]);
+  textSize(46);
+  text(KEY_LABELS[p], width / 2, 228);
+}
+
+
+// 16 dots = one bar of 16ths. switch keys after the last one
+void drawStepDots() {
+  int s = stepInBar;
+  int p = playing;
+  color c = p >= 0 ? keyColors[p] : color(255);
+  float spacing = 26;
+  float startX = width / 2 - spacing * (STEPS_PER_BAR - 1) / 2;
+  for (int i = 0; i < STEPS_PER_BAR; i++) {
+    float x = startX + i * spacing;
+    boolean lit = s >= 0 && i <= s;
+    if (lit) fill(c, i == s ? 255 : 140);
+    else fill(255, i % 4 == 0 ? 50 : 25);   // every 4th dot a bit brighter = the beat
+    ellipse(x, 280, i == s ? 13 : 9, i == s ? 13 : 9);
   }
 }
 
 
 void drawKeys() {
-  // labels over the two groups
   textAlign(CENTER, CENTER);
   textSize(12);
   fill(255, 90);
-  text("BASS", keysLeft() + keyWidth() * 2, keyTopY() - 18);
-  text("MELODY", keysLeft() + keyWidth() * 6, keyTopY() - 18);
+  text("PLUCK ARP  ·  HOLD 1, 2, 3, 2  ·  ONE BAR EACH", width / 2, keyTopY() - 18);
 
   for (int i = 0; i < NUM_KEYS; i++) {
-    float gap = (i == 4) ? 18 : 0;   // small gap between bass and melody keys
-    float x = keysLeft() + keyWidth() * i + 6 + gap * 0.5;
-    float w = keyWidth() - 12 - gap * 0.5;
+    float x = keysLeft() + keyWidth() * i + 6;
+    float w = keyWidth() - 12;
     float y = keyTopY();
     float h = keyHeight();
     float g = glow[i];
@@ -370,29 +384,18 @@ void drawStatus() {
   textAlign(LEFT, CENTER);
   textSize(13);
   fill(255, 150);
-  String status = port != null ? "board: " + portName : "no board, keyboard mode (1-8 keys, up/down volume, left/right pitch)";
+  String status = port != null ? "board: " + portName : "no board, keyboard mode (1-3 keys, up/down volume)";
   text(status, 40, height - 40);
-  text(BPM + " bpm  ·  A minor  ·  hold one key per bar", 40, height - 20);
+  text(BPM + " bpm  ·  C minor  ·  pluck arp in 16ths", 40, height - 20);
 
   // volume slider readout
   textAlign(RIGHT, CENTER);
   fill(255, 150);
-  text("volume", width - 250, height - 46);
+  text("volume", width - 250, height - 34);
   fill(255, 30);
-  rect(width - 230, height - 52, 190, 12, 6);
+  rect(width - 230, height - 40, 190, 12, 6);
   fill(255, 200);
-  rect(width - 230, height - 52, 190 * volumeShown / 100.0, 12, 6);
-
-  // pitch dial readout: center line = in tune
-  fill(255, 150);
-  String b = abs(bend) < 0.05 ? "in tune" : nf(bend, 0, 1) + " st";
-  text("pitch  " + b, width - 250, height - 22);
-  fill(255, 30);
-  rect(width - 230, height - 28, 190, 12, 6);
-  fill(255, 120);
-  rect(width - 136, height - 31, 2, 18);
-  fill(abs(bend) < 0.05 ? color(120, 230, 160) : color(255, 200));
-  ellipse(width - 230 + 190 * dialShown / 100.0, height - 22, 14, 14);
+  rect(width - 230, height - 40, 190 * volumeShown / 100.0, 12, 6);
 }
 
 
@@ -444,38 +447,36 @@ void keyPressed() {
   if (key == CODED) {
     if (keyCode == UP)   handleMessage("knob1:" + int(constrain(volumeShown + 5, 0, 100)));
     if (keyCode == DOWN) handleMessage("knob1:" + int(constrain(volumeShown - 5, 0, 100)));
-    if (keyCode == RIGHT) handleMessage("knob2:" + int(constrain(dialShown + 5, 0, 100)));
-    if (keyCode == LEFT)  handleMessage("knob2:" + int(constrain(dialShown - 5, 0, 100)));
     return;
   }
   if (key >= 256 || keysDown[key]) return;   // ignore key repeat
   keysDown[key] = true;
-  if (key >= '1' && key <= '8') handleMessage("btn" + key);
+  if (key >= '1' && key <= '3') handleMessage("btn" + key);
 }
 
 void keyReleased() {
   if (key == CODED || key >= 256) return;
   keysDown[key] = false;
-  if (key >= '1' && key <= '8') handleMessage("btn" + key + "_up");
+  if (key >= '1' && key <= '3') handleMessage("btn" + key + "_up");
 }
 
 
-// ── RIPPLE (one per new note) ────────────────
+// ── RIPPLE (one per pluck) ───────────────────
 
 class Ripple {
-  float x, y, size = 20, life = 220;
+  float x, y, size = 20, life = 160;
   color c;
 
   Ripple(float x, float y, color c) {
     this.x = x; this.y = y; this.c = c;
   }
 
-  void update() { size += 9; life -= 5; }
+  void update() { size += 10; life -= 8; }
 
   void display() {
     noFill();
     stroke(red(c), green(c), blue(c), life);
-    strokeWeight(3);
+    strokeWeight(2);
     ellipse(x, y, size, size * 0.6);
     noStroke();
   }

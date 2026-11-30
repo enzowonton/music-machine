@@ -10,7 +10,7 @@
 
 ## Your part in the song
 
-From `score/chase_strudel.js` (125 bpm, C minor).
+From `score/claire_into_chase_original_notes.js` (125 bpm). The song opens with 16 bars of Au Claire de la Lune. You come in at **bar 17**, when Chase starts (C minor). Your part loops from there to the end.
 
 You open the lead. The call, then the first answer: Eb C D Bb C D Eb F, then G, high D, Bb. Zitlali plays these same notes later (bars 5–6) with a different sound.
 
