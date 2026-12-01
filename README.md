@@ -1,6 +1,12 @@
-# Music Machine starter code
+# Music Machine code
 
-Starter code for our IXD 360 Music Machine. Grab it, get sound coming out of your laptop, then make it your own instrument.
+Optional code for our IXD 360 Music Machine. Use all of it, some of it, or none of it.
+
+## Pick what works for you
+
+- **Already have code? Totally fine, keep using it.** You don't need to download or change anything. Just check your bars on Sandi's cue screen or in your folder's README.
+- **Want prewritten code?** Your folder in `instruments/` has a Processing sketch set up with your part for the song, all with one matching look. Use it as is or change whatever you want.
+- **Want a mix?** Take whatever pieces help. Work in a copy so your own version stays safe.
 
 **How it works:** you press, touch or turn something → your ESP32 (HUZZAH32) reads it → sends a word over USB → Processing on your laptop plays the sound. Every instrument is its own loop, no networking between us.
 
@@ -16,16 +22,16 @@ Starter code for our IXD 360 Music Machine. Grab it, get sound coming out of you
 2. Click **Download ZIP**
 3. Unzip it (double-click it on a Mac)
 
-**What to open:** only your own folder, `instruments/your-name/`. You'll get everyone's folders in the ZIP, and that's normal. Ignore the rest, and don't worry, changing your copy can't mess up anyone else's.
+**If you want the prewritten code, open:** only your own folder, `instruments/your-name/`. You'll get everyone's folders in the ZIP, and that's normal. Ignore the rest, and don't worry, changing your copy can't mess up anyone else's.
 
 **What's in your folder:**
 - `your-name_sketch/your-name_sketch.pde` – the laptop part. Open it in Processing and hit Run. No board needed to try it.
 - `your-name_board/your-name_board.ino` – the board part. Open it in Arduino IDE and upload it to your HUZZAH32.
-- `README.md` – fill in your instrument idea
+- `README.md` – your bars and how the prewritten controls work
 
-**Sending your code back:** send your files to Enzo on Discord. You don't need a GitHub account.
+**Sending your code back (optional):** if you want your own version on here, send your files to Enzo on Discord. You don't need a GitHub account.
 
-**Getting updates:** if we post that the starter changed, download the ZIP again. Copy your own files out first so you don't lose your changes.
+**Getting updates:** only if you're using the prewritten code. If we post that it changed, download the ZIP again. Copy your own files out first so you don't lose your changes.
 
 **Just want to look?** Click any folder or file on this page to open it. Nothing you click here changes anything.
 
@@ -36,7 +42,7 @@ Starter code for our IXD 360 Music Machine. Grab it, get sound coming out of you
 - **board/led_starter** – LED that lights on a button, dims with a knob, and flashes when Processing plays a sound
 - **processing/starter_sketch** – plays drum samples on buttons, notes in our shared key on touches, knobs do volume + pitch. Runs with no board too, keyboard test mode.
 - **processing/visuals_starter** – big screen visuals from our deck: glowing dot grid, a wave that goes from smooth (analog) to square (digital), ripples on every hit
-- **instruments/** – everyone's own folder, already set up. **Start here.**
+- **instruments/** – everyone's own folder, already set up with their part if they want it
 
 ## Set up once
 
@@ -65,10 +71,12 @@ Starter code for our IXD 360 Music Machine. Grab it, get sound coming out of you
 
 ## Make it yours
 
-- Only edit the tab with your name. `mySounds()` lists your controls in order: the first is `btn1` or `touch1`, and so on.
-- Already have working code? **Don't overwrite it.** Send it to Enzo and we'll merge it.
+- If you're using the prewritten sketch, the tab with your name is the only one you need to edit. `mySounds()` lists your controls in order: the first is `btn1` or `touch1`, and so on.
+- Using your own code? Keep it how it is. Enzo can add it here or help combine it with this, only if you want.
 
 ## Message format
+
+This is what the prewritten code uses. If your own board and sketch already talk to each other, you don't need to change them.
 
 Board sends one line per thing that happened, at 115200:
 - **Button / touch:** a word, like `btn1` or `touch3`. Let go sends `btn1_up`.
@@ -79,16 +87,16 @@ Board sends one line per thing that happened, at 115200:
 ## How the show works
 
 1. Everyone opens Sandi's cue screen (the link is in Discord) and signs in, and picks their name.
-2. Open your Processing sketch too. Only Sandi presses Start.
+2. Open your Processing sketch too, yours or the prewritten one. Only Sandi presses Start.
 3. Every cue screen counts in together and tells you when to play. **You still play your own part.** The cue screen doesn't start or control your Processing sketch.
-4. During bars 33–34, flip your sketch to digital: press **M**, or use your switch. The new sound starts with the next thing you play. Devin, Bella and Daniel play again as early as bar 35.
+4. During bars 33–34, change to your digital sounds. In the prewritten sketches, press **M** or use your switch, and the new sound starts with the next thing you play. In your own code, do it however you set it up. Devin, Bella and Daniel play again as early as bar 35.
 5. Turn on "Set time automatically" on your laptop so the screens line up. Click is for earbuds. Leave Guide track off for the real show.
 
 ## Shared settings
 
 - **Tempo:** 125 bpm. Don't change it on your own, ask in Discord.
-- **The look:** `look.pde`, `board.pde` and `sound.pde` are identical in everyone's sketch so we look like one group. Only edit the tab with your name. Enzo: the masters are in `shared/`, run `shared/sync.sh` after changing them.
-- **Sounds are stand-ins for now.** Drop a recording in your `data` folder to replace one (how is at the top of `sound.pde`).
+- **The look (prewritten sketches):** `look.pde`, `board.pde` and `sound.pde` are identical in everyone's sketch so they look like one group. Using your own visuals is fine too. Enzo: the masters are in `shared/`, run `shared/sync.sh` after changing them.
+- **The prewritten sounds are stand-ins for now.** Use your own if you have them. Drop a recording in your `data` folder to replace one (how is at the top of `sound.pde`).
 
 ## Song
 
@@ -108,7 +116,7 @@ Board sends one line per thing that happened, at 115200:
 | 68–71 | Fading back to analog | Liana's real guitar, digital fading under it |
 | 72–76 | Au Claire: the finish | Analog (real guitar) |
 
-Your own bars, sounds and controls are in your folder's README. The old plan is in `score/old_song_plan_before_11-30.md`, and the other files in `score/` are old versions too.
+Your bars and sounds, and the prewritten controls, are in your folder's README. The old plan is in `score/old_song_plan_before_11-30.md`, and the other files in `score/` are old versions too.
 
 ## Sensors
 

@@ -2,6 +2,8 @@
 
 From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
 
+**This code is optional.** Already have code? Totally fine, keep yours. Your bars are below either way.
+
 ## When you play
 
 | Bars | Part | Sound | Fade |
@@ -19,17 +21,17 @@ From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
 | 60–61 | Chase riff: call | folk harp |  |
 | 64–65 | Chase riff: call | folk harp |  |
 
-## Your controls
+## Controls (if you use the prewritten sketch)
 
 - **1** (`btn1` or `touch1`): Call, bar 1, plays once
 - **2** (`btn2` or `touch2`): Call, bar 2, plays once
 
 Two one-bar phrases: control 1 on the first bar, control 2 on the second. You are folk harp in both halves. Your sliders need to send `btn1` / `btn2` when pushed.
 
-## Your files
+## The prewritten files
 
 - **sunni_sketch**: open `sunni_sketch.pde` in Processing, hit Run. Keep all 4 tabs together in the folder.
-- **sunni_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different from GitHub, keep yours and send it to Enzo.
+- **sunni_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different, keep yours.
 
 The sounds are stand-ins until we get Sandi's files. How to swap them is at the top of `sound.pde`.
 

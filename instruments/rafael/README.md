@@ -2,6 +2,8 @@
 
 From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
 
+**This code is optional.** Already have code? Totally fine, keep yours. Your bars are below either way.
+
 ## When you play
 
 | Bars | Part | Sound | Fade |
@@ -9,17 +11,17 @@ From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
 | 13–32 | Glass swell | glass harmonica |  |
 | 36–67 | AI swell | filter-sweep synth |  |
 
-## Your controls
+## Controls (if you use the prewritten sketch)
 
 - **1** (`btn1` or `touch1`): 4-bar swell, plays once
 - **2** (`btn2` or `touch2`): Cut (silence), plays once
 
 Control 1 starts a 4-bar swell. Start one at bars 13, 17, 21, 25, 29, then 36, 40, 44, 48, 52, 56, 60, 64, each a bit louder. The bar 29 swell is cut off by the scratch halfway through bar 32: control 2 cuts it. **Sandi's page gives no pitch for the swells, so C + G is a placeholder.**
 
-## Your files
+## The prewritten files
 
 - **rafael_sketch**: open `rafael_sketch.pde` in Processing, hit Run. Keep all 4 tabs together in the folder.
-- **rafael_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different from GitHub, keep yours and send it to Enzo.
+- **rafael_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different, keep yours.
 
 The sounds are stand-ins until we get Sandi's files. How to swap them is at the top of `sound.pde`.
 

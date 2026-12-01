@@ -2,6 +2,8 @@
 
 From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
 
+**This code is optional.** Already have code? Totally fine, keep yours. Your bars are below either way.
+
 ## When you play
 
 | Bars | Part | Sound | Fade |
@@ -28,7 +30,7 @@ From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
 | 67 | METAL CRASH + Hi-hats | metal crash recording + 909 drum machine |  |
 | 68–71 | Hi-hats | 909 drum machine | fade out |
 
-## Your controls
+## Controls (if you use the prewritten sketch)
 
 - **1** (`btn1` or `touch1`): Hats loop (2 bars), press to start, press again to stop
 - **2** (`btn2` or `touch2`): One hat, plays once
@@ -37,10 +39,10 @@ From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
 
 Control 1 starts and stops the hats loop. Stop it halfway through bar 32. Restart at bar 36. Glass on beat 1 of bars 33 and 35. Metal on beat 1 of bars 53, 55, 57, 59, 61, 63, 65 and 67. Fade with your volume control (name it in `VOLUME_KNOB`) or up/down.
 
-## Your files
+## The prewritten files
 
 - **daniel_sketch**: open `daniel_sketch.pde` in Processing, hit Run. Keep all 4 tabs together in the folder.
-- **daniel_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different from GitHub, keep yours and send it to Enzo.
+- **daniel_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different, keep yours.
 
 The sounds are stand-ins until we get Sandi's files. How to swap them is at the top of `sound.pde`.
 

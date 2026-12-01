@@ -2,6 +2,8 @@
 
 From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
 
+**This code is optional.** Already have code? Totally fine, keep yours. Your bars are below either way.
+
 ## When you play
 
 | Bars | Part | Sound | Fade |
@@ -9,17 +11,17 @@ From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
 | 32 | RECORD SCRATCH | record scratch |  |
 | 34–35 | TWINKLE REMIX | synth pad |  |
 
-## Your controls
+## Controls (if you use the prewritten sketch)
 
 - **1** (`btn1` or `touch1`): Record scratch, plays once
 - **2** (`btn2` or `touch2`): Twinkle remix (2 bars), plays once
 
 Control 1 on beat 3 of bar 32. Control 2 on beat 1 of bar 34, it plays both bars. The echo on Twinkle is not in the stand-in sound.
 
-## Your files
+## The prewritten files
 
 - **eli_sketch**: open `eli_sketch.pde` in Processing, hit Run. Keep all 4 tabs together in the folder.
-- **eli_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different from GitHub, keep yours and send it to Enzo.
+- **eli_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different, keep yours.
 
 The sounds are stand-ins until we get Sandi's files. How to swap them is at the top of `sound.pde`.
 

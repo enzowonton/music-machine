@@ -2,6 +2,8 @@
 
 From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
 
+**This code is optional.** Already have code? Totally fine, keep yours. Your bars are below either way.
+
 ## When you play
 
 | Bars | Part | Sound | Fade |
@@ -25,7 +27,7 @@ From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
 | 65 | Pickup into the answer | 8-bit harp |  |
 | 66–67 | Chase riff: answer | 8-bit harp |  |
 
-## Your controls
+## Controls (if you use the prewritten sketch)
 
 - **1** (`btn1` or `touch1`): First answer, bar 1, plays once
 - **2** (`btn2` or `touch2`): First answer, bar 2, plays once
@@ -34,10 +36,10 @@ From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
 
 Four phrases, plus a switch that sends `switch` for analog/digital. Control 3 starts on the "&" of beat 4, right BEFORE bars 23, 31, 42, 50, 58 and 66 (that is the C D pickup).
 
-## Your files
+## The prewritten files
 
 - **z_sketch**: open `z_sketch.pde` in Processing, hit Run. Keep all 4 tabs together in the folder.
-- **z_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different from GitHub, keep yours and send it to Enzo.
+- **z_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different, keep yours.
 
 The sounds are stand-ins until we get Sandi's files. How to swap them is at the top of `sound.pde`.
 

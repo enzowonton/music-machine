@@ -2,6 +2,8 @@
 
 From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
 
+**This code is optional.** Already have code? Totally fine, keep yours. Your bars are below either way.
+
 ## When you play
 
 | Bars | Part | Sound | Fade |
@@ -14,16 +16,16 @@ From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
 | 72–74 | Au Claire de la Lune | nylon guitar | fade out |
 | 75 | Last note: let it ring and fade | nylon guitar | fade out |
 
-## Your controls
+## Controls (if you use the prewritten sketch)
 
 - **1** (`btn1` or `touch1`): Plant loop (4 bars), press to start, press again to stop
 
 Touch once at the start of bars 25, 36 and 52 to start the 4-bar loop, touch again to stop (halfway through 32, end of 43 and 59). Your real guitar covers bars 1-16 and 68-75. To switch with a knob, put its name in `MODE_KNOB` (left = analog, right = digital).
 
-## Your files
+## The prewritten files
 
 - **liana_sketch**: open `liana_sketch.pde` in Processing, hit Run. Keep all 4 tabs together in the folder.
-- **liana_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different from GitHub, keep yours and send it to Enzo.
+- **liana_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different, keep yours.
 
 The sounds are stand-ins until we get Sandi's files. How to swap them is at the top of `sound.pde`.
 

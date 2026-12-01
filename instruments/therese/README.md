@@ -2,6 +2,8 @@
 
 From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
 
+**This code is optional.** Already have code? Totally fine, keep yours. Your bars are below either way.
+
 ## When you play
 
 | Bars | Part | Sound | Fade |
@@ -9,7 +11,7 @@ From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
 | 17–32 | Pad chords | strings |  |
 | 36–71 | Pad chords | synth pad |  |
 
-## Your controls
+## Controls (if you use the prewritten sketch)
 
 - **1** (`btn1` or `touch1`): G C, loops while you hold it
 - **2** (`btn2` or `touch2`): G D, loops while you hold it
@@ -21,10 +23,10 @@ From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
 
 One chord per potato, hold each for one bar: 1 2 3 4, around and around. Ending (bars 68-71): 5 6 5 7, getting quieter.
 
-## Your files
+## The prewritten files
 
 - **therese_sketch**: open `therese_sketch.pde` in Processing, hit Run. Keep all 4 tabs together in the folder.
-- **therese_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different from GitHub, keep yours and send it to Enzo.
+- **therese_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different, keep yours.
 
 The sounds are stand-ins until we get Sandi's files. How to swap them is at the top of `sound.pde`.
 

@@ -2,6 +2,8 @@
 
 From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
 
+**This code is optional.** Already have code? Totally fine, keep yours. Your bars are below either way.
+
 ## When you play
 
 | Bars | Part | Sound | Fade |
@@ -9,7 +11,7 @@ From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
 | 17–32 | Fast riff | harpsichord |  |
 | 36–67 | Fast riff | square pluck |  |
 
-## Your controls
+## Controls (if you use the prewritten sketch)
 
 - **1** (`btn1` or `touch1`): C, loops while you hold it
 - **2** (`btn2` or `touch2`): D, loops while you hold it
@@ -17,10 +19,10 @@ From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
 
 Hold key 1, 2, 3, 2 for one bar each. Key 4 flips analog/digital. Slider = volume. The older sketch with the piano drawing is still in `synth_piano`.
 
-## Your files
+## The prewritten files
 
 - **enzo_sketch**: open `enzo_sketch.pde` in Processing, hit Run. Keep all 4 tabs together in the folder.
-- **enzo_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different from GitHub, keep yours and send it to Enzo.
+- **enzo_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different, keep yours.
 
 The sounds are stand-ins until we get Sandi's files. How to swap them is at the top of `sound.pde`.
 
