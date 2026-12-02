@@ -11,7 +11,6 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 
 Serial port;
 String portName = "";
-ConcurrentLinkedQueue<String> inbox = new ConcurrentLinkedQueue<String>();
 boolean[] keysDown = new boolean[256];
 
 void setup() {
@@ -24,8 +23,6 @@ void setup() {
 }
 
 void draw() {
-  String msg;
-  while ((msg = inbox.poll()) != null) handleMessage(msg);
   drawLook();
 }
 
@@ -59,9 +56,15 @@ void handleValue(String name, float v) {
   }
 }
 
+// plays the sound the moment the word arrives, instead of waiting for the next draw()
 void serialEvent(Serial p) {
-  String line = p.readStringUntil('\n');
-  if (line != null && trim(line).length() > 0) inbox.add(trim(line));
+  try {
+    String line = p.readStringUntil('\n');
+    if (line != null && trim(line).length() > 0) handleMessage(trim(line));
+  }
+  catch (Exception e) {
+    println("Skipped a garbled line: " + e);   // keeps serialEvent alive
+  }
 }
 
 void sendToBoard(String word) {

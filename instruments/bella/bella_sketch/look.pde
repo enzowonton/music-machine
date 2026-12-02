@@ -16,6 +16,7 @@ PFont big, mid, small;
 float mix = 0;        // 0 = analog, 1 = digital, glides between
 float energy = 0;
 ArrayList<float[]> ripples = new ArrayList<float[]>();   // x, radius, strength
+java.util.concurrent.ConcurrentLinkedQueue<float[]> newRipples = new java.util.concurrent.ConcurrentLinkedQueue<float[]>();   // sounds can start from the serial thread
 
 void setupLook() {
   big = createFont("SansSerif.bold", 40);
@@ -28,7 +29,7 @@ float padW() { return (width - 60.0) / max(1, clips.size()); }
 
 void hitVisual(int i) {
   energy = 1;
-  ripples.add(new float[] { 30 + padW() * (i + 0.5), 0, 1 });
+  newRipples.add(new float[] { 30 + padW() * (i + 0.5), 0, 1 });
 }
 
 void drawLook() {
@@ -42,6 +43,8 @@ void drawLook() {
 
   background(BG);
   noStroke();
+  float[] nr;
+  while ((nr = newRipples.poll()) != null) ripples.add(nr);
   for (int i = ripples.size() - 1; i >= 0; i--) {
     float[] r = ripples.get(i);
     r[1] += 9;  r[2] *= 0.965;

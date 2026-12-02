@@ -12,6 +12,10 @@
 //
 // RECEIVE "flash" from Processing -> LED blinks   // CHANGED
 //
+// CHANGED (12/1): 6 buttons + 2 LEDs
+//   buttons 1-3 = ANALOG half (harpsichord)  -> red LED
+//   buttons 4-6 = DIGITAL half (square pluck) -> blue LED
+//
 // Processing (starter_sketch) RECEIVES these and USES them to play sound.
 // ─────────────────────────────────────────────
 
@@ -20,11 +24,13 @@
 // wire each button: one leg to the pin, the other leg to GND
 // (no resistor needed, the board's built-in pullup handles it)
 
-// CHANGED: 5 keys = the Chase bass notes, low to high: F G Bb C Eb
-// all 5 pins are on the board's top edge
-const int NUM_BUTTONS = 5;
-const int BUTTON_PINS[NUM_BUTTONS]          = {14, 32, 15, 33, 27};
-const char* BUTTON_NAMES[NUM_BUTTONS]       = {"btn1", "btn2", "btn3", "btn4", "btn5"};
+// CHANGED: 6 keys, all on the board's top edge (matches how Enzo wired it, 12/1)
+//   1-3 analog:  C (27)  D (33)  Eb (15)
+//   4-6 digital: C (32)  D (14)  Eb (22, printed "SCL")
+const int NUM_BUTTONS = 6;
+const int BUTTON_PINS[NUM_BUTTONS]          = {27, 33, 15, 32, 14, 22};
+const char* BUTTON_NAMES[NUM_BUTTONS]       = {"btn1", "btn2", "btn3", "btn4", "btn5", "btn6"};
+const int FIRST_DIGITAL = 3;   // buttons from index 3 on (btn4-6) are the digital ones
 
 
 // ── KNOBS ────────────────────────────────────
@@ -39,11 +45,14 @@ const int KNOB_PINS[]                       = {A2};
 const char* KNOB_NAMES[]                    = {"knob1"};
 
 
-// ── LED ── CHANGED ───────────────────────────
-// long leg -> 220 ohm resistor -> pin 21, short leg -> GND
-// lights while you hold a key, and blinks when Processing sends "flash"
+// ── LEDS ── CHANGED ──────────────────────────
+// each LED: pin -> 220 ohm resistor -> long leg, short leg -> GND
+// both LEDs are on the board's top edge, so every wire stays on one side (keytar style)
+// red lights while you hold an analog key (1-3), blue while you hold a digital key (4-6).
+// when Processing sends "flash", the LED of the side you last pressed blinks.
 
-const int LED_PIN  = 21;
+const int RED_LED  = 13;   // also lights the board's own little red LED
+const int BLUE_LED = 23;   // printed "SDA" on the board
 const int FLASH_MS = 80;
 
 
@@ -59,6 +68,7 @@ bool lastPressed[NUM_BUTTONS];
 unsigned long lastChange[NUM_BUTTONS];
 int lastKnob[8];
 unsigned long flashUntil = 0;   // CHANGED
+bool lastWasDigital = false;    // CHANGED: which side was pressed last
 String incoming = "";           // CHANGED
 
 
@@ -75,12 +85,17 @@ void setup() {
     lastKnob[i] = -100;  // forces every knob to send once at startup
   }
 
-  pinMode(LED_PIN, OUTPUT);  // CHANGED
+  pinMode(RED_LED, OUTPUT);   // CHANGED
+  pinMode(BLUE_LED, OUTPUT);  // CHANGED
 
-  // CHANGED: LED blinks 3 times at startup so you know it's wired right
+  // CHANGED: red blinks 3 times, then blue blinks 3 times, so you know both are wired right
   for (int i = 0; i < 3; i++) {
-    digitalWrite(LED_PIN, HIGH); delay(200);
-    digitalWrite(LED_PIN, LOW);  delay(200);
+    digitalWrite(RED_LED, HIGH); delay(200);
+    digitalWrite(RED_LED, LOW);  delay(200);
+  }
+  for (int i = 0; i < 3; i++) {
+    digitalWrite(BLUE_LED, HIGH); delay(200);
+    digitalWrite(BLUE_LED, LOW);  delay(200);
   }
 }
 
@@ -90,7 +105,7 @@ void loop() {
   readKnobs();
   receiveFromProcessing();  // CHANGED
   updateLed();              // CHANGED
-  delay(5);
+  // no delay() here: the board checks the controls as fast as it can, so the sound starts right away
 }
 
 
@@ -107,6 +122,7 @@ void readButtons() {
 
       // SEND
       if (pressed) {
+        lastWasDigital = (i >= FIRST_DIGITAL);   // CHANGED
         Serial.println(BUTTON_NAMES[i]);
       } else {
         Serial.print(BUTTON_NAMES[i]);
@@ -154,7 +170,13 @@ void receiveFromProcessing() {
 }
 
 void updateLed() {
-  bool anyHeld = false;
-  for (int i = 0; i < NUM_BUTTONS; i++) if (lastPressed[i]) anyHeld = true;
-  digitalWrite(LED_PIN, (anyHeld || millis() < flashUntil) ? HIGH : LOW);
+  bool analogHeld = false, digitalHeld = false;
+  for (int i = 0; i < NUM_BUTTONS; i++) {
+    if (!lastPressed[i]) continue;
+    if (i < FIRST_DIGITAL) analogHeld = true;
+    else digitalHeld = true;
+  }
+  bool flashing = millis() < flashUntil;
+  digitalWrite(RED_LED,  (analogHeld  || (flashing && !lastWasDigital)) ? HIGH : LOW);
+  digitalWrite(BLUE_LED, (digitalHeld || (flashing &&  lastWasDigital)) ? HIGH : LOW);
 }

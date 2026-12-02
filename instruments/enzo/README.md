@@ -13,11 +13,18 @@ From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
 
 ## Controls (if you use the prewritten sketch)
 
-- **1** (`btn1` or `touch1`): C, loops while you hold it
-- **2** (`btn2` or `touch2`): D, loops while you hold it
-- **3** (`btn3` or `touch3`): Eb, loops while you hold it
+6 keys (updated 12/1). The first half of the song is analog, the second half digital.
 
-Hold key 1, 2, 3, 2 for one bar each. Key 4 flips analog/digital. Slider = volume. The older sketch with the piano drawing is still in `synth_piano`.
+| Key | Pin | Plays | Half | LED |
+|---|---|---|---|---|
+| 1 | 27 | C, piano | analog | red |
+| 2 | 33 | D, piano | analog | red |
+| 3 | 15 | Eb, piano | analog | red |
+| 4 | 32 | C, square pluck | digital | blue |
+| 5 | 14 | D, square pluck | digital | blue |
+| 6 | 22 (SCL) | Eb, square pluck | digital | blue |
+
+Each key loops while you hold it. Analog: hold 1, 2, 3, 2 for one bar each. Digital: hold 4, 5, 6, 5. Slider on A2 = volume. Red LED on 13, blue LED on 23 (printed SDA). All wires and LEDs sit on the top side of the buttons, so the front is clear to play it like a keytar. The screen switches to ANALOG or DIGITAL by itself, based on the side you pressed last. The older sketch with the piano drawing is still in `synth_piano`.
 
 ## The prewritten files
 

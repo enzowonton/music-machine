@@ -51,7 +51,7 @@ void loop() {
   if (USE_KNOB) readKnob();
   receiveFromProcessing();
   updateLed();
-  delay(5);
+  // no delay() here: the board checks the controls as fast as it can, so the sound starts right away
 }
 
 
