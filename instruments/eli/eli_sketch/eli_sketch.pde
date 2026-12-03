@@ -19,9 +19,11 @@ final String MODE_KNOB   = "";   // a knob for analog (left) / digital (right)
 final String MODE_BUTTON = "";   // a button that flips analog/digital
 
 // control 1 = btn1 or touch1, control 2 = btn2 or touch2, ...
+// CHANGED (12/3): Sandi's recorded sounds are in data/ (from her Drive folder, 12/2).
+// The notes and instrument names below are only used if a .wav is missing.
 void mySounds() {
   clip("scratch", "Record scratch",
     "scratch ~", "fx", "fx", HIT);
-  clip("twinkle", "Twinkle remix (2 bars)",
+  clip("twinkle", "Twinkle remix (bars 34-35)",
     "c5 c5 g5 g5 g#5 g#5 g5@2 | g#5 g#5 g5@2 g5*4 g5*2 c5 c4", "pad", "pad", HIT);
 }

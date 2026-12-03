@@ -22,8 +22,10 @@ final String MODE_BUTTON = "";        // CHANGED: no flip button. Keys 1-3 are a
 //   1-3 = ANALOG  (piano, bars 17-32)   red LED on the board
 //   4-6 = DIGITAL (square pluck, bars 36-67)  blue LED on the board
 // Hold 1, 2, 3, 2 for one bar each (analog), then 4, 5, 6, 5 (digital).
-// Analog keys play the piano loops in data/ (piano_c_analog.wav ...), made by ../make_piano.py.
-// Delete those files and they fall back to the built-in harpsichord.
+// Analog keys play Sandi's run1-3 analog recordings (data/piano_*_analog.wav), digital keys her run1-3 digital ones (data/pluck_*_analog.wav, named analog so they play right away).
+// Delete those files and they fall back to the built-in harpsichord / square pluck.
+// CHANGED (12/3): Sandi's recorded sounds are in data/ (from her Drive folder, 12/2).
+// The notes and instrument names below are only used if a .wav is missing.
 void mySounds() {
   clip("piano_c",  "C  piano", "c5*16",  "harpsi", "harpsi", HOLD);
   clip("piano_d",  "D  piano", "d5*16",  "harpsi", "harpsi", HOLD);

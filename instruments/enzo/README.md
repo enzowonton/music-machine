@@ -31,7 +31,7 @@ Each key loops while you hold it. Analog: hold 1, 2, 3, 2 for one bar each. Digi
 - **enzo_sketch**: open `enzo_sketch.pde` in Processing, hit Run. Keep all 4 tabs together in the folder.
 - **enzo_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different, keep yours.
 
-The sounds are stand-ins until we get Sandi's files. How to swap them is at the top of `sound.pde`.
+Your sounds are Sandi's recordings (12/2), in your sketch's `data` folder. Delete a .wav to go back to the stand-in.
 
 ---
 

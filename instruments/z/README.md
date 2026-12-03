@@ -29,10 +29,10 @@ From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
 
 ## Controls (if you use the prewritten sketch)
 
-- **1** (`btn1` or `touch1`): First answer, bar 1, plays once
-- **2** (`btn2` or `touch2`): First answer, bar 2, plays once
-- **3** (`btn3` or `touch3`): Pickup C D + ending, bar 1, plays once
-- **4** (`btn4` or `touch4`): Ending, bar 2, plays once
+- **1** (`btn1` or `touch1`): Loop 1, plays once (analog or digital take)
+- **2** (`btn2` or `touch2`): Loop 2, plays once (analog or digital take)
+- **3** (`btn3` or `touch3`): Pickup C D + ending, bar 1, plays once (still a stand-in)
+- **4** (`btn4` or `touch4`): Ending, bar 2, plays once (still a stand-in)
 
 Four phrases, plus a switch that sends `switch` for analog/digital. Control 3 starts on the "&" of beat 4, right BEFORE bars 23, 31, 42, 50, 58 and 66 (that is the C D pickup).
 
@@ -41,7 +41,7 @@ Four phrases, plus a switch that sends `switch` for analog/digital. Control 3 st
 - **z_sketch**: open `z_sketch.pde` in Processing, hit Run. Keep all 4 tabs together in the folder.
 - **z_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different, keep yours.
 
-The sounds are stand-ins until we get Sandi's files. How to swap them is at the top of `sound.pde`.
+Your sounds are Sandi's recordings (12/2), in your sketch's `data` folder. Delete a .wav to go back to the stand-in.
 
 ---
 

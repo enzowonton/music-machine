@@ -14,10 +14,8 @@ From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
 
 ## Controls (if you use the prewritten sketch)
 
-- **1** (`btn1` or `touch1`): Acoustic kick, plays once
-- **2** (`btn2` or `touch2`): Acoustic snare, plays once
-- **3** (`btn3` or `touch3`): 909 kick, plays once
-- **4** (`btn4` or `touch4`): 909 snare, plays once
+- **1** (`btn1` or `touch1`): Kick, plays once (acoustic in the analog half, 909 in the digital half)
+- **2** (`btn2` or `touch2`): Snare, plays once (same)
 
 Your 4 pads: 1-2 for the analog half, 3-4 for the digital half. Kick on 1, 3 and the "&" of 3, snare on 2 and 4. Bar 35: 909 kick on 1, 2, 3, 4, 4&, getting louder. This isn't based on your own code, so keep yours if it works.
 
@@ -26,7 +24,7 @@ Your 4 pads: 1-2 for the analog half, 3-4 for the digital half. Kick on 1, 3 and
 - **bella_sketch**: open `bella_sketch.pde` in Processing, hit Run. Keep all 4 tabs together in the folder.
 - **bella_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different, keep yours.
 
-The sounds are stand-ins until we get Sandi's files. How to swap them is at the top of `sound.pde`.
+Your sounds are Sandi's recordings (12/2), in your sketch's `data` folder. Delete a .wav to go back to the stand-in.
 
 ---
 

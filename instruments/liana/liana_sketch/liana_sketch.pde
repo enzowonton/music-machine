@@ -19,7 +19,9 @@ final String MODE_KNOB   = "";   // a knob for analog (left) / digital (right)
 final String MODE_BUTTON = "";   // a button that flips analog/digital
 
 // control 1 = btn1 or touch1, control 2 = btn2 or touch2, ...
+// CHANGED (12/3): Sandi's recorded sounds are in data/ (from her Drive folder, 12/2).
+// The notes and instrument names below are only used if a .wav is missing.
 void mySounds() {
-  clip("loop", "Plant loop (4 bars)",
-    "g3,c4@3 g3,c4 | g3,d4@3 g3,d4 | g3,c4,d#4@3 g3,c4,d#4 | g3,a#3,d4@3 g3,a#3,d4", "nylon", "nylon8", TOGGLE);
+  clip("loop", "Plant loop",
+    "g3,c4@3 g3,c4 | g3,d4@3 g3,d4 | g3,c4,d#4@3 g3,c4,d#4 | g3,a#3,d4@3 g3,a#3,d4", "nylon", "nylon", TOGGLE);
 }

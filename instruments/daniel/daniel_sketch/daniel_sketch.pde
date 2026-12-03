@@ -19,13 +19,15 @@ final String MODE_KNOB   = "";   // a knob for analog (left) / digital (right)
 final String MODE_BUTTON = "";   // a button that flips analog/digital
 
 // control 1 = btn1 or touch1, control 2 = btn2 or touch2, ...
+// CHANGED (12/3): Sandi's recorded sounds are in data/ (from her Drive folder, 12/2).
+// The notes and instrument names below are only used if a .wav is missing.
 void mySounds() {
-  clip("hats", "Hats loop (2 bars)",
-    "hh*16 | hh*14 oh ~", "acoustic", "synth", TOGGLE);
-  clip("hat", "One hat",
-    "hh", "acoustic", "synth", HIT);
-  clip("glass", "Glass shatter",
+  clip("cymbals", "Cymbals (analog bars 13-32, digital bars 36-71)",
+    "hh*16 | hh*14 oh ~", "acoustic", "synth", HIT);
+  clip("glass1", "Glass 1",
     "glass", "fx", "fx", HIT);
-  clip("metal", "Metal crash",
+  clip("glass2", "Glass 2",
+    "glass", "fx", "fx", HIT);
+  clip("metal", "Metal crashes (bars 53-67)",
     "metal", "fx", "fx", HIT);
 }

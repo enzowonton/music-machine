@@ -23,7 +23,7 @@ Control 1 starts a 4-bar swell. Start one at bars 13, 17, 21, 25, 29, then 36, 4
 - **rafael_sketch**: open `rafael_sketch.pde` in Processing, hit Run. Keep all 4 tabs together in the folder.
 - **rafael_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different, keep yours.
 
-The sounds are stand-ins until we get Sandi's files. How to swap them is at the top of `sound.pde`.
+Your sounds are Sandi's recordings (12/2), in your sketch's `data` folder. Delete a .wav to go back to the stand-in.
 
 ---
 

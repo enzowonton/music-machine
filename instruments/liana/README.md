@@ -27,7 +27,7 @@ Touch once at the start of bars 25, 36 and 52 to start the 4-bar loop, touch aga
 - **liana_sketch**: open `liana_sketch.pde` in Processing, hit Run. Keep all 4 tabs together in the folder.
 - **liana_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different, keep yours.
 
-The sounds are stand-ins until we get Sandi's files. How to swap them is at the top of `sound.pde`.
+Your sounds are Sandi's recordings (12/2), in your sketch's `data` folder. Delete a .wav to go back to the stand-in.
 
 ---
 

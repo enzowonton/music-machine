@@ -96,7 +96,7 @@ Board sends one line per thing that happened, at 115200:
 
 - **Tempo:** 125 bpm. Don't change it on your own, ask in Discord.
 - **The look (prewritten sketches):** `look.pde`, `board.pde` and `sound.pde` are identical in everyone's sketch so they look like one group. Using your own visuals is fine too. Enzo: the masters are in `shared/`, run `shared/sync.sh` after changing them.
-- **The prewritten sounds are stand-ins for now.** Use your own if you have them. Drop a recording in your `data` folder to replace one (how is at the top of `sound.pde`).
+- **Sounds:** Sandi's recordings (12/2) are in each prewritten sketch's `data` folder. Missing ones fall back to stand-ins. Swap in your own the same way (how is at the top of `sound.pde`).
 
 ## Song
 

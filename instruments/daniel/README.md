@@ -32,19 +32,19 @@ From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
 
 ## Controls (if you use the prewritten sketch)
 
-- **1** (`btn1` or `touch1`): Hats loop (2 bars), press to start, press again to stop
-- **2** (`btn2` or `touch2`): One hat, plays once
-- **3** (`btn3` or `touch3`): Glass shatter, plays once
-- **4** (`btn4` or `touch4`): Metal crash, plays once
+- **1** (`btn1` or `touch1`): Cymbals, plays once: the analog take covers bars 13-32, the digital take bars 36-71
+- **2** (`btn2` or `touch2`): Glass 1, plays once
+- **3** (`btn3` or `touch3`): Glass 2, plays once
+- **4** (`btn4` or `touch4`): Metal crashes, plays once (bars 53-67)
 
-Control 1 starts and stops the hats loop. Stop it halfway through bar 32. Restart at bar 36. Glass on beat 1 of bars 33 and 35. Metal on beat 1 of bars 53, 55, 57, 59, 61, 63, 65 and 67. Fade with your volume control (name it in `VOLUME_KNOB`) or up/down.
+Press control 1 once at bar 13 (analog), and again at bar 36 after switching to digital. Each recording runs its whole section, so there's nothing to hold. Glass on beat 1 of bars 33 and 35 (1 then 2). Control 4 at bar 53 plays all the metal crashes through bar 67. Fade with your volume control (name it in `VOLUME_KNOB`) or up/down.
 
 ## The prewritten files
 
 - **daniel_sketch**: open `daniel_sketch.pde` in Processing, hit Run. Keep all 4 tabs together in the folder.
 - **daniel_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different, keep yours.
 
-The sounds are stand-ins until we get Sandi's files. How to swap them is at the top of `sound.pde`.
+Your sounds are Sandi's recordings (12/2), in your sketch's `data` folder. Delete a .wav to go back to the stand-in.
 
 ---
 
