@@ -16,17 +16,18 @@ From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
 
 ## Controls (if you use the prewritten sketch)
 
-- **1** (`btn1` or `touch1`): Bass 1, plays once: analog bars 13-16, digital bars 35-67
-- **2** (`btn2` or `touch2`): Bass 2, plays once: analog bars 17-32, digital ending bars 68-71
+- **1** (`btn1` or `touch1`): Bass C, one bar, plays once
+- **2** (`btn2` or `touch2`): Bass G, one bar, plays once
+- **3** (`btn3` or `touch3`): Ending, digital bars 68-71, plays once
 
-Analog: press 1 at bar 13, then 2 at bar 17. Digital: press 1 at bar 35, then 2 at bar 68. Each recording runs its whole section, so there's nothing to hold. For the fades, put your volume control's name in `VOLUME_KNOB`, or use up/down.
+Sandi changed your sounds on 12/3 from long section loops to one-bar notes. Press 1 and 2 back and forth, one press per bar (C, G, C, G...): analog bars 13-32, digital bars 35-67. Then press 3 at bar 68 for the digital ending. For the fades, put your volume control's name in `VOLUME_KNOB`, or use up/down.
 
 ## The prewritten files
 
 - **devin_sketch**: open `devin_sketch.pde` in Processing, hit Run. Keep all 4 tabs together in the folder.
 - **devin_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different, keep yours.
 
-Your sounds are Sandi's recordings (12/2), in your sketch's `data` folder. Delete a .wav to go back to the stand-in.
+Your sounds are Sandi's recordings (updated 12/3), in your sketch's `data` folder. Delete a .wav to go back to the stand-in.
 
 ---
 
