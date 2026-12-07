@@ -19,7 +19,7 @@
 // (no resistor needed, the board's built-in pullup handles it)
 
 const int NUM_BUTTONS = 4;
-const int BUTTON_PINS[NUM_BUTTONS]          = {14, 32, 15, 33};
+const int BUTTON_PINS[NUM_BUTTONS]          = {33, 15, 32, 14};  // CHANGED: Zitlali's wiring (12/6): btn1=33, btn2=15, btn3=32, btn4=14
 const char* BUTTON_NAMES[NUM_BUTTONS]       = {"btn1", "btn2", "btn3", "btn4"};
 
 
@@ -29,7 +29,7 @@ const char* BUTTON_NAMES[NUM_BUTTONS]       = {"btn1", "btn2", "btn3", "btn4"};
 // heads up: a knob pin with nothing plugged in sends random numbers.
 // if you don't have knobs yet, set NUM_KNOBS to 0.
 
-const int NUM_KNOBS = 2;
+const int NUM_KNOBS = 0;  // CHANGED: no knobs
 const int KNOB_PINS[]                       = {A2, A3};
 const char* KNOB_NAMES[]                    = {"knob1", "knob2"};
 

@@ -19,16 +19,11 @@ final String MODE_KNOB   = "";   // a knob for analog (left) / digital (right)
 final String MODE_BUTTON = "";   // a button that flips analog/digital
 
 // control 1 = btn1 or touch1, control 2 = btn2 or touch2, ...
-// CHANGED (12/3): Sandi's recorded sounds are in data/ (from her Drive folder, 12/2).
-// The notes and instrument names below are only used if a .wav is missing.
+// CHANGED (12/6): Zitlali has no mode switch, so each of her 4 buttons plays one of her 4 recordings
+// (Sandi's loop1/loop2, analog + digital). Files in data/: z1..z4_analog.wav (the notes are only a fallback).
 void mySounds() {
-  clip("loop1", "Loop 1",
-    "d#5 ~ c5 ~ d5 ~ a#4 c5@3 d5@2 d#5 ~ f5 ~", "harp", "harp8", HIT);
-  clip("loop2", "Loop 2",
-    "g5 ~ a#5@7 ~ f5@7 ~ ~ ~", "harp", "harp8", HIT);
-  // no recording for these two yet, still the stand-in harp
-  clip("pickup", "Pickup C D + ending, bar 1",
-    "~@13 c6 d6 | d#6@5 ~ d6 c6 d6@5 ~ c6 a#5", "harp", "harp8", HIT);
-  clip("ending", "Ending, bar 2",
-    "c6 ~ g5@2 ~ ~ f5@7 ~ ~ ~", "harp", "harp8", HIT);
+  clip("z1", "Loop 1 (analog)",  "d#5 ~ c5 ~ d5 ~ a#4 c5@3 d5@2 d#5 ~ f5 ~", "harp", "harp", HIT);
+  clip("z2", "Loop 1 (digital)", "d#5 ~ c5 ~ d5 ~ a#4 c5@3 d5@2 d#5 ~ f5 ~", "harp8", "harp8", HIT);
+  clip("z3", "Loop 2 (analog)",  "g5 ~ a#5@7 ~ f5@7 ~ ~ ~", "harp", "harp", HIT);
+  clip("z4", "Loop 2 (digital)", "g5 ~ a#5@7 ~ f5@7 ~ ~ ~", "harp8", "harp8", HIT);
 }

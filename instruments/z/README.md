@@ -27,21 +27,24 @@ From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
 | 65 | Pickup into the answer | 8-bit harp |  |
 | 66–67 | Chase riff: answer | 8-bit harp |  |
 
-## Controls (if you use the prewritten sketch)
+## Controls (your 4 buttons)
 
-- **1** (`btn1` or `touch1`): Loop 1, plays once (analog or digital take)
-- **2** (`btn2` or `touch2`): Loop 2, plays once (analog or digital take)
-- **3** (`btn3` or `touch3`): Pickup C D + ending, bar 1, plays once (still a stand-in)
-- **4** (`btn4` or `touch4`): Ending, bar 2, plays once (still a stand-in)
+Each button plays one of your 4 recordings, once per press:
 
-Four phrases, plus a switch that sends `switch` for analog/digital. Control 3 starts on the "&" of beat 4, right BEFORE bars 23, 31, 42, 50, 58 and 66 (that is the C D pickup).
+| Button | Sound | Board pin |
+|---|---|---|
+| 1 (btn1) | Loop 1, analog | GPIO 33 |
+| 2 (btn2) | Loop 1, digital | GPIO 15 |
+| 3 (btn3) | Loop 2, analog | GPIO 32 |
+| 4 (btn4) | Loop 2, digital | GPIO 14 |
 
-## The prewritten files
+Pins come from your breadboard photos (12/6): on the right side of the board, from the bottom, 3rd pin = button 4 (black wire), 4th = button 3 (brown), 5th = button 2 (white), 6th = button 1 (green). Other leg of every button goes to GND. If a button plays the wrong sound, swap the numbers in `BUTTON_PINS` at the top of `z_board.ino`.
 
-- **z_sketch**: open `z_sketch.pde` in Processing, hit Run. Keep all 4 tabs together in the folder.
-- **z_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different, keep yours.
+## The files
 
-Your sounds are Sandi's recordings (12/2), in your sketch's `data` folder. Delete a .wav to go back to the stand-in.
+- **z_board**: open `z_board.ino` in Arduino IDE, board = "Adafruit ESP32 Feather", upload.
+- **z_sketch**: open `z_sketch.pde` in Processing (needs the Sound library), hit Run. Keep all 4 tabs and the `data` folder together.
+- Keyboard test without the board: keys 1-4.
 
 ---
 
