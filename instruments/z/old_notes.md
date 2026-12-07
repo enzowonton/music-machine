@@ -1,3 +1,5 @@
+# Old Z README (kept for reference, not for Zitlali)
+
 # Zitlali: Chase riff: the answer
 
 From Sandi's cue screen (11/30). Song: Moon to Moon, 125 bpm, 76 bars.
