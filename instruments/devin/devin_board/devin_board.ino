@@ -19,7 +19,7 @@
 // (no resistor needed, the board's built-in pullup handles it)
 
 const int NUM_BUTTONS = 4;
-const int BUTTON_PINS[NUM_BUTTONS]          = {14, 32, 15, 33};
+const int BUTTON_PINS[NUM_BUTTONS]          = {27, 33, 32, 14};   // Devin's breadboard: button 1 to 4, left to right
 const char* BUTTON_NAMES[NUM_BUTTONS]       = {"btn1", "btn2", "btn3", "btn4"};
 
 
@@ -29,7 +29,7 @@ const char* BUTTON_NAMES[NUM_BUTTONS]       = {"btn1", "btn2", "btn3", "btn4"};
 // heads up: a knob pin with nothing plugged in sends random numbers.
 // if you don't have knobs yet, set NUM_KNOBS to 0.
 
-const int NUM_KNOBS = 2;
+const int NUM_KNOBS = 0;   // Devin has no knobs wired, so none are read (an empty pin sends random numbers)
 const int KNOB_PINS[]                       = {A2, A3};
 const char* KNOB_NAMES[]                    = {"knob1", "knob2"};
 

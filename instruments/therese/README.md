@@ -26,7 +26,7 @@ One chord per potato, hold each for one bar: 1 2 3 4, around and around. Ending 
 ## The prewritten files
 
 - **therese_sketch**: open `therese_sketch.pde` in Processing, hit Run. Keep all 4 tabs together in the folder.
-- **therese_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different, keep yours.
+- **therese_board**: your Arduino code (your 12/8 potato version: 7 potatoes as touch pads on pins 14, 32, 15, 33, 27, 12, 4 (A5). Hands off the potatoes for the first second after it starts).
 
 Your sounds are Sandi's recordings (12/2), in your sketch's `data` folder. Delete a .wav to go back to the stand-in.
 

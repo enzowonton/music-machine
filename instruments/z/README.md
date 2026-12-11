@@ -28,3 +28,5 @@ Keep everything inside `z_sketch` together (the other tabs and the `data` folder
 - **Nothing plays:** close Arduino's Serial Monitor if it's open, then unplug and replug the board and hit Play again.
 - **Want to test without the board?** Click the Processing window and press 1, 2, 3, 4 on your keyboard.
 - **A button plays the wrong sound:** message Enzo.
+
+**Note:** your `z_sketch/board.pde` looks for COM7 first (your Windows laptop). If `shared/sync.sh` is ever run again, put that line back.

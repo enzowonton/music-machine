@@ -16,7 +16,7 @@ final int PORT_INDEX = -1;
 // names your board sends. "" = not used (an unplugged knob sends random numbers)
 final String VOLUME_KNOB = "";   // for example "knob1"
 final String MODE_KNOB   = "";   // a knob for analog (left) / digital (right)
-final String MODE_BUTTON = "";   // a button that flips analog/digital
+final String MODE_BUTTON = "btn4";   // button 4 flips analog/digital (press it at bar 33-34, before the saw bass at bar 35)
 
 // control 1 = btn1 or touch1, control 2 = btn2 or touch2, ...
 // CHANGED (12/4): Sandi split the bass into one-bar notes (her 12/3 update).

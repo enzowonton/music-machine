@@ -25,7 +25,7 @@ Sandi changed your sounds on 12/3 from long section loops to one-bar notes. Pres
 ## The prewritten files
 
 - **devin_sketch**: open `devin_sketch.pde` in Processing, hit Run. Keep all 4 tabs together in the folder.
-- **devin_board**: your Arduino code. Pins and parts weren't changed in this update, except Enzo's. If yours is different, keep yours.
+- **devin_board**: your Arduino code (your 12/9 version: buttons 1-4 on pins 27, 33, 32, 14, no knobs). In your sketch, button 4 flips analog/digital (bars 33-34).
 
 Your sounds are Sandi's recordings (updated 12/3), in your sketch's `data` folder. Delete a .wav to go back to the stand-in.
 

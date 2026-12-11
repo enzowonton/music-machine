@@ -71,3 +71,10 @@ These start as copies of the starter code. Change whatever you want, it's yours.
 See `instruments/enzo` for an example.
 
 </details>
+
+## Sunni's own code (MiniHarp, sent 12/9)
+
+`MiniHarp/` is the code Sunni sent, running on her Windows laptop:
+
+- **MiniHarp/Arduino/MiniHarp/MiniHarp.ino**: two touch strings, string 1 on A5 (GPIO 4), string 2 on pin 27. Sends `touch1` / `touch2`. Hands off the strings for 2 seconds after it starts.
+- **MiniHarp/Processing/MiniHarp/MiniHarp.pde**: plays Loop 1 and Loop 2 (the sounds are in its `data/` folder).

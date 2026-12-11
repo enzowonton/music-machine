@@ -76,6 +76,8 @@ void connectToBoard() {
   println("Serial ports:");
   printArray(ports);
   int pick = PORT_INDEX;
+  // Zitlali's Windows laptop: the board is on COM7
+  for (int i = 0; pick < 0 && i < ports.length; i++) if (ports[i].equals("COM7")) pick = i;
   for (int i = 0; pick < 0 && i < ports.length; i++) {
     String n = ports[i].toLowerCase();
     if (n.contains("cu.usbserial") || n.contains("cu.slab") || n.contains("cu.wchusbserial") || n.contains("cu.usbmodem")) pick = i;
